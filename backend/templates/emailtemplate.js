@@ -243,7 +243,7 @@ const welcomeEmail = (name) => {
                 Ready to satisfy your cravings?
               </p>
 
-              <a href="https://your-tastygo-website.com"
+              <a href="https://tastygo-project.vercel.app/"
                 style="
                   display: inline-block;
                   background-color: #ff5a36;

@@ -164,7 +164,7 @@ const loginEmail = (name) => {
             Hungry already? 😋
           </p>
 
-          <a href="https://your-tastygo-website.com"
+          <a href="https://tastygo-project.vercel.app/"
             style="display:inline-block;background-color:#ff5a36;color:#ffffff;text-decoration:none;padding:15px 32px;border-radius:8px;font-size:15px;font-weight:700;">
             Order Now →
           </a>
