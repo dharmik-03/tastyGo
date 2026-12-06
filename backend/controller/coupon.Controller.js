@@ -1,5 +1,6 @@
 import Coupon from "../model/coupon.model.js";
 import httpError from "../middlewares/httpError.js";
+import { validateAndCalculateCoupon } from "../utils/helpers.js";
 
 const getActiveCoupons = async function (req, res, next) {
   try {
@@ -24,42 +25,11 @@ const validateCoupon = async function (req, res, next) {
       return next(new httpError("Coupon code is required", 400));
     }
 
-    const coupon = await Coupon.findOne({
-      code: String(code).trim().toUpperCase(),
-      isActive: true,
-    });
-
-    if (!coupon) {
-      return next(new httpError("Invalid coupon code", 404));
-    }
-
-    if (new Date(coupon.expiresAt) < new Date()) {
-      return next(new httpError("This coupon has expired", 400));
-    }
-
-    if (coupon.usageLimit && coupon.usedCount >= coupon.usageLimit) {
-      return next(new httpError("Coupon usage limit reached", 400));
-    }
-
     const orderSubtotal = Number(subtotal) || 0;
-    if (orderSubtotal < coupon.minOrderAmount) {
-      return next(
-        new httpError(
-          `Minimum order amount of ₹${coupon.minOrderAmount} required`,
-          400
-        )
-      );
-    }
-
-    let discountAmount = 0;
-    if (coupon.discountType === "percentage") {
-      discountAmount = Math.round((orderSubtotal * coupon.discountValue) / 100);
-      if (coupon.maxDiscount) {
-        discountAmount = Math.min(discountAmount, coupon.maxDiscount);
-      }
-    } else {
-      discountAmount = Math.min(orderSubtotal, coupon.discountValue);
-    }
+    const { coupon, discountAmount } = await validateAndCalculateCoupon(
+      code,
+      orderSubtotal
+    );
 
     res.status(200).json({
       success: true,
@@ -72,7 +42,7 @@ const validateCoupon = async function (req, res, next) {
       },
     });
   } catch (error) {
-    next(new httpError(error.message, 500));
+    next(new httpError(error.message, error.statusCode || 500));
   }
 };
 

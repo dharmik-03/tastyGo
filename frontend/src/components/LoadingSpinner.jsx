@@ -1,28 +1,33 @@
+import { Spinner, Row, Col } from "react-bootstrap";
+
 export default function LoadingSpinner({ text = "Loading..." }) {
   return (
-    <div className="flex flex-col items-center justify-center py-16">
-      <div className="h-10 w-10 animate-spin rounded-full border-4 border-brand-orangeLight border-t-brand-orange" />
-      <p className="mt-3 text-sm font-medium text-zinc-500">{text}</p>
+    <div className="d-flex flex-column align-items-center justify-content-center py-5">
+      <Spinner
+        animation="border"
+        role="status"
+        style={{ width: "2.5rem", height: "2.5rem", color: "var(--brand-orange)" }}
+      />
+      <p className="mt-3 mb-0 fw-medium text-muted-sm">{text}</p>
     </div>
   );
 }
 
 export function CardSkeletonGrid({ count = 4 }) {
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <Row className="g-4">
       {Array.from({ length: count }).map((_, i) => (
-        <div
-          key={i}
-          className="animate-pulse overflow-hidden rounded-2xl border border-zinc-100 bg-white"
-        >
-          <div className="h-44 bg-zinc-200" />
-          <div className="space-y-3 p-4">
-            <div className="h-4 w-3/4 rounded bg-zinc-200" />
-            <div className="h-3 w-1/2 rounded bg-zinc-100" />
-            <div className="h-8 w-full rounded-xl bg-zinc-100" />
+        <Col key={i} xs={12} sm={6} lg={3}>
+          <div className="tasty-skeleton-card">
+            <div className="tasty-skeleton-img" />
+            <div className="p-3 d-flex flex-column gap-2">
+              <div className="tasty-skeleton-line" style={{ width: "75%" }} />
+              <div className="tasty-skeleton-line-sm" />
+              <div className="tasty-skeleton-btn mt-1" />
+            </div>
           </div>
-        </div>
+        </Col>
       ))}
-    </div>
+    </Row>
   );
 }

@@ -13,31 +13,23 @@ function ToastItem({ toast }) {
     return () => clearTimeout(timer);
   }, [toast.id, dispatch]);
 
-  const styles = {
-    success: "border-emerald-200 bg-white text-zinc-900",
-    error: "border-red-200 bg-white text-zinc-900",
-    info: "border-orange-200 bg-white text-zinc-900",
-  };
-
   const icons = {
-    success: <CheckCircle2 className="h-5 w-5 text-brand-green shrink-0" />,
-    error: <AlertCircle className="h-5 w-5 text-red-500 shrink-0" />,
-    info: <Info className="h-5 w-5 text-brand-orange shrink-0" />,
+    success: <CheckCircle2 size={20} className="text-brand-green flex-shrink-0" />,
+    error: <AlertCircle size={20} className="text-danger flex-shrink-0" />,
+    info: <Info size={20} className="text-brand-orange flex-shrink-0" />,
   };
 
   return (
-    <div
-      className={`animate-fade-up flex items-center gap-3 rounded-2xl border px-4 py-3 shadow-lg ${
-        styles[toast.type] || styles.success
-      }`}
-    >
+    <div className={`tasty-toast animate-fade-up ${toast.type || "success"}`}>
       {icons[toast.type] || icons.success}
-      <p className="text-sm font-medium">{toast.message}</p>
+      <p className="mb-0 small fw-medium">{toast.message}</p>
       <button
+        type="button"
         onClick={() => dispatch(removeToast(toast.id))}
-        className="ml-2 rounded-lg p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
+        className="icon-action-btn neutral ms-2"
+        aria-label="Close toast"
       >
-        <X className="h-4 w-4" />
+        <X size={16} />
       </button>
     </div>
   );
@@ -49,7 +41,7 @@ export default function ToastContainer() {
   if (!toasts.length) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex max-w-sm flex-col gap-2.5">
+    <div className="tasty-toast-container">
       {toasts.map((toast) => (
         <ToastItem key={toast.id} toast={toast} />
       ))}

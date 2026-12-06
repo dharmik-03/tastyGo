@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { Row, Col, Form } from "react-bootstrap";
 import {
   Star,
   Clock,
@@ -112,7 +113,7 @@ export default function FoodDetailsPage() {
   };
 
   if (loading) return <LoadingSpinner text="Loading dish details..." />;
-  if (!food) return <div className="p-16 text-center">Dish not found.</div>;
+  if (!food) return <div className="p-5 text-center">Dish not found.</div>;
 
   const effectivePrice =
     food.discountPrice && food.discountPrice < food.price
@@ -120,235 +121,239 @@ export default function FoodDetailsPage() {
       : food.price;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className="container-tasty py-4">
       <button
+        type="button"
         onClick={() => navigate(-1)}
-        className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-600 hover:text-brand-orange"
+        className="btn btn-link text-decoration-none p-0 mb-4 d-inline-flex align-items-center gap-2 small fw-semibold text-secondary"
       >
-        <ArrowLeft className="h-4 w-4" /> Back
+        <ArrowLeft size={16} /> Back
       </button>
 
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        {/* Image gallery */}
-        <div className="lg:col-span-6">
-          <div className="overflow-hidden rounded-3xl border border-zinc-100 bg-white shadow-card">
+      <Row className="g-5">
+        <Col lg={6}>
+          <div className="tasty-card overflow-hidden">
             <img
               src={
                 food.image?.[selectedImage] ||
                 "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800"
               }
               alt={food.name}
-              className="h-80 w-full object-cover sm:h-[420px]"
+              className="food-detail-main-img"
             />
           </div>
           {food.image?.length > 1 && (
-            <div className="mt-3 flex gap-3">
+            <div className="d-flex gap-2 mt-3">
               {food.image.map((img, idx) => (
                 <button
+                  type="button"
                   key={idx}
                   onClick={() => setSelectedImage(idx)}
-                  className={`overflow-hidden rounded-xl border-2 ${
-                    selectedImage === idx
-                      ? "border-brand-orange"
-                      : "border-transparent"
+                  className={`food-thumb-btn ${
+                    selectedImage === idx ? "active" : ""
                   }`}
                 >
                   <img
                     src={img}
                     alt={`${food.name} ${idx + 1}`}
-                    className="h-16 w-20 object-cover"
+                    style={{ width: "5rem", height: "4rem", objectFit: "cover" }}
                   />
                 </button>
               ))}
             </div>
           )}
-        </div>
+        </Col>
 
-        {/* Details */}
-        <div className="lg:col-span-6">
-          <div className="flex items-center gap-3">
+        <Col lg={6}>
+          <div className="d-flex align-items-center gap-2">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
-                food.isVeg !== false
-                  ? "bg-brand-greenLight text-brand-green"
-                  : "bg-red-50 text-red-600"
+              className={`tasty-pill ${
+                food.isVeg !== false ? "tasty-pill-green" : "tasty-pill-red"
               }`}
             >
               <span
-                className={`h-2 w-2 rounded-full ${
-                  food.isVeg !== false ? "bg-brand-green" : "bg-red-600"
-                }`}
+                className={`veg-dot ${food.isVeg !== false ? "veg" : "nonveg"}`}
               />
               {food.isVeg !== false ? "Pure Veg" : "Non-Veg"}
             </span>
             {food.category?.name && (
-              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold capitalize text-zinc-700">
+              <span className="tasty-pill tasty-pill-slate text-capitalize">
                 {food.category.name}
               </span>
             )}
           </div>
 
-          <h1 className="mt-4 text-3xl font-extrabold text-zinc-900">
-            {food.name}
-          </h1>
+          <h1 className="h2 fw-bold mt-3 mb-2">{food.name}</h1>
 
           {food.restaurantName && (
             <Link
               to={`/restaurants/${food.restaurantName._id}`}
-              className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-brand-orange hover:underline"
+              className="d-inline-flex align-items-center gap-2 small fw-semibold text-brand-orange"
             >
-              <Store className="h-4 w-4" />
+              <Store size={16} />
               {food.restaurantName.RestaurantName}
             </Link>
           )}
 
-          <div className="mt-4 flex items-center gap-5 text-sm text-zinc-600">
-            <span className="flex items-center gap-1 font-bold text-zinc-900">
-              <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+          <div className="d-flex align-items-center gap-4 mt-3 small text-secondary">
+            <span className="d-flex align-items-center gap-1 fw-bold text-dark">
+              <Star size={16} fill="#fbbf24" color="#fbbf24" />
               {food.rating ? food.rating.toFixed(1) : "4.5"} ({food.numReviews || 0}{" "}
               reviews)
             </span>
-            <span className="flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-zinc-400" />
+            <span className="d-flex align-items-center gap-1">
+              <Clock size={16} />
               Prep time: {food.prepTime || "15-20 mins"}
             </span>
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-zinc-600">
-            {food.description}
-          </p>
+          <p className="text-muted-sm lh-base mt-4">{food.description}</p>
 
-          <div className="mt-6 flex items-baseline gap-3">
-            <span className="text-3xl font-extrabold text-zinc-900">
-              ₹{effectivePrice}
-            </span>
+          <div className="d-flex align-items-baseline gap-3 mt-4">
+            <span className="fs-2 fw-bold">₹{effectivePrice}</span>
             {food.discountPrice && food.discountPrice < food.price && (
               <>
-                <span className="text-lg text-zinc-400 line-through">
+                <span className="fs-5 text-muted-sm text-decoration-line-through">
                   ₹{food.price}
                 </span>
-                <span className="rounded-full bg-brand-orangeLight px-3 py-1 text-xs font-bold text-brand-orange">
+                <span className="tasty-pill tasty-pill-orange">
                   Save ₹{food.price - food.discountPrice}
                 </span>
               </>
             )}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <div className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-white px-3 py-2">
+          <div className="d-flex flex-wrap align-items-center gap-3 mt-4 pt-2">
+            <div className="qty-stepper px-3 py-2">
               <button
+                type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="rounded-lg p-1 hover:bg-zinc-100"
+                className="qty-btn"
               >
-                <Minus className="h-4 w-4" />
+                <Minus size={16} />
               </button>
-              <span className="min-w-[24px] text-center font-bold">
+              <span
+                className="fw-bold text-center"
+                style={{ minWidth: "24px" }}
+              >
                 {quantity}
               </span>
               <button
+                type="button"
                 onClick={() => setQuantity((q) => q + 1)}
-                className="rounded-lg p-1 hover:bg-zinc-100"
+                className="qty-btn"
               >
-                <Plus className="h-4 w-4" />
+                <Plus size={16} />
               </button>
             </div>
 
             <button
+              type="button"
               onClick={handleAddToCart}
               disabled={!food.isAvailable}
-              className="btn-primary flex-1 py-3"
+              className="btn-tasty-primary flex-grow-1 py-3"
             >
-              <ShoppingBag className="h-4 w-4" />
+              <ShoppingBag size={16} />
               {food.isAvailable
                 ? `Add to Cart • ₹${effectivePrice * quantity}`
                 : "Currently Unavailable"}
             </button>
 
             <button
+              type="button"
               onClick={handleToggleWishlist}
-              className={`rounded-xl border p-3 transition ${
-                isWishlisted
-                  ? "border-rose-200 bg-rose-50 text-rose-500"
-                  : "border-zinc-200 bg-white text-zinc-500 hover:text-rose-500"
-              }`}
+              className="btn-tasty-secondary p-3"
+              style={{
+                borderColor: isWishlisted ? "#fecdd3" : undefined,
+                backgroundColor: isWishlisted ? "#fff1f2" : undefined,
+                color: isWishlisted ? "#f43f5e" : undefined,
+              }}
               title="Wishlist"
             >
-              <Heart className={`h-5 w-5 ${isWishlisted ? "fill-rose-500" : ""}`} />
+              <Heart size={20} fill={isWishlisted ? "#f43f5e" : "none"} />
             </button>
           </div>
-        </div>
-      </div>
+        </Col>
+      </Row>
 
-      {/* Reviews */}
-      <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="card-surface p-6 lg:col-span-5">
-          <h3 className="text-lg font-bold text-zinc-900">Review this Dish</h3>
-          <form onSubmit={handleReviewSubmit} className="mt-4 space-y-4">
-            <div className="flex gap-1.5">
-              {[1, 2, 3, 4, 5].map((s) => (
-                <button type="button" key={s} onClick={() => setRating(s)}>
-                  <Star
-                    className={`h-6 w-6 ${
-                      s <= rating
-                        ? "fill-amber-400 text-amber-400"
-                        : "text-zinc-300"
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
-            <textarea
-              rows={3}
-              required
-              value={comment}
-              onChange={(e) => setComment(e.target.value)}
-              placeholder="Write your thoughts on taste and portion..."
-              className="input-field"
-            />
-            <button disabled={submitting} className="btn-primary w-full">
-              {submitting ? "Posting..." : "Post Review"}
-            </button>
-          </form>
-        </div>
+      <Row className="g-4 mt-5 pt-3">
+        <Col lg={5}>
+          <div className="tasty-card p-4">
+            <h3 className="h6 fw-bold mb-3">Review this Dish</h3>
+            <Form onSubmit={handleReviewSubmit} className="d-flex flex-column gap-3">
+              <div className="d-flex gap-1">
+                {[1, 2, 3, 4, 5].map((s) => (
+                  <button
+                    type="button"
+                    key={s}
+                    onClick={() => setRating(s)}
+                    className="btn btn-link p-1"
+                  >
+                    <Star
+                      size={24}
+                      fill={s <= rating ? "#fbbf24" : "none"}
+                      color={s <= rating ? "#fbbf24" : "#d4d4d8"}
+                    />
+                  </button>
+                ))}
+              </div>
+              <Form.Control
+                as="textarea"
+                rows={3}
+                required
+                value={comment}
+                onChange={(e) => setComment(e.target.value)}
+                placeholder="Write your thoughts on taste and portion..."
+                className="tasty-input"
+              />
+              <button
+                type="submit"
+                disabled={submitting}
+                className="btn-tasty-primary w-100"
+              >
+                {submitting ? "Posting..." : "Post Review"}
+              </button>
+            </Form>
+          </div>
+        </Col>
 
-        <div className="space-y-3 lg:col-span-7">
-          <h3 className="text-lg font-bold text-zinc-900">
-            Dish Reviews ({reviews.length})
-          </h3>
+        <Col lg={7}>
+          <h3 className="h6 fw-bold mb-3">Dish Reviews ({reviews.length})</h3>
           {reviews.length === 0 ? (
-            <div className="card-surface p-6 text-sm text-zinc-500">
+            <div className="tasty-card p-4 text-muted-sm">
               No reviews for this dish yet.
             </div>
           ) : (
-            reviews.map((rev) => (
-              <div key={rev._id} className="card-surface p-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-zinc-900">
-                    {rev.user?.name || "Customer"}
-                  </span>
-                  <span className="flex items-center gap-1 text-xs font-bold text-amber-600">
-                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                    {rev.rating}
-                  </span>
+            <div className="d-flex flex-column gap-3">
+              {reviews.map((rev) => (
+                <div key={rev._id} className="tasty-card p-3">
+                  <div className="d-flex align-items-center justify-content-between">
+                    <span className="small fw-bold">
+                      {rev.user?.name || "Customer"}
+                    </span>
+                    <span className="tasty-pill tasty-pill-amber">
+                      <Star size={12} fill="#fbbf24" color="#fbbf24" />
+                      {rev.rating}
+                    </span>
+                  </div>
+                  <p className="small text-secondary mt-2 mb-0">{rev.comment}</p>
                 </div>
-                <p className="mt-2 text-sm text-zinc-600">{rev.comment}</p>
-              </div>
-            ))
+              ))}
+            </div>
           )}
-        </div>
-      </div>
+        </Col>
+      </Row>
 
-      {/* Related Foods */}
       {relatedFoods.length > 0 && (
-        <div className="mt-16">
-          <h2 className="text-2xl font-extrabold text-zinc-900">
-            You Might Also Like
-          </h2>
-          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 pt-3">
+          <h2 className="h4 fw-bold mb-4">You Might Also Like</h2>
+          <Row className="g-4">
             {relatedFoods.map((item) => (
-              <FoodCard key={item._id} food={item} />
+              <Col key={item._id} xs={12} sm={6} lg={3}>
+                <FoodCard food={item} />
+              </Col>
             ))}
-          </div>
+          </Row>
         </div>
       )}
     </div>

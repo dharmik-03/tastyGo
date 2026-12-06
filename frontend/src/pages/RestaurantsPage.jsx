@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { Row, Col, Form } from "react-bootstrap";
 import { Search, SlidersHorizontal } from "lucide-react";
 import api from "../api/axios";
 import RestaurantCard from "../components/RestaurantCard";
+import PagePagination from "../components/PagePagination";
 import { CardSkeletonGrid } from "../components/LoadingSpinner";
 
 export default function RestaurantsPage() {
@@ -42,121 +44,110 @@ export default function RestaurantsPage() {
   }, [search, city, onlyOpen, sort, page]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <h1 className="text-3xl font-extrabold text-zinc-900">
-            All Restaurants
-          </h1>
-          <p className="mt-1 text-sm text-zinc-500">
-            Browse verified restaurants, check live timings, and order fresh food
-          </p>
-        </div>
+    <div className="container-tasty py-5">
+      <div>
+        <h1 className="h2 fw-bold mb-1">All Restaurants</h1>
+        <p className="text-muted-sm mb-0">
+          Browse verified restaurants, check live timings, and order fresh food
+        </p>
       </div>
 
-      {/* Filters bar */}
-      <div className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-zinc-100 bg-white p-4 shadow-card sm:grid-cols-2 lg:grid-cols-5">
-        <div className="relative lg:col-span-2">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => {
-              setPage(1);
-              setSearch(e.target.value);
-            }}
-            placeholder="Search e.g. The Urban Spoon, Bistro..."
-            className="input-field pl-10"
-          />
-        </div>
+      <div className="tasty-card p-3 mt-4">
+        <Row className="g-3 align-items-center">
+          <Col xs={12} md={6} lg={4}>
+            <div className="input-icon-wrap">
+              <Search size={16} className="input-icon-left" />
+              <Form.Control
+                type="text"
+                value={search}
+                onChange={(e) => {
+                  setPage(1);
+                  setSearch(e.target.value);
+                }}
+                placeholder="Search e.g. The Urban Spoon, Bistro..."
+                className="tasty-input has-icon-left"
+              />
+            </div>
+          </Col>
 
-        <input
-          type="text"
-          value={city}
-          onChange={(e) => {
-            setPage(1);
-            setCity(e.target.value);
-          }}
-          placeholder="Filter by city (e.g. London)"
-          className="input-field"
-        />
+          <Col xs={12} sm={6} lg={3}>
+            <Form.Control
+              type="text"
+              value={city}
+              onChange={(e) => {
+                setPage(1);
+                setCity(e.target.value);
+              }}
+              placeholder="Filter by city (e.g. London)"
+              className="tasty-input"
+            />
+          </Col>
 
-        <div className="flex items-center gap-2">
-          <SlidersHorizontal className="h-4 w-4 text-zinc-400 shrink-0" />
-          <select
-            value={sort}
-            onChange={(e) => {
-              setPage(1);
-              setSort(e.target.value);
-            }}
-            className="input-field"
-          >
-            <option value="rating">Top Rated</option>
-            <option value="createdAt">Newest</option>
-            <option value="minOrder">Lowest Min Order</option>
-            <option value="RestaurantName">Name (A-Z)</option>
-          </select>
-        </div>
+          <Col xs={12} sm={6} lg={3}>
+            <div className="d-flex align-items-center gap-2">
+              <SlidersHorizontal size={16} className="text-secondary flex-shrink-0" />
+              <Form.Select
+                value={sort}
+                onChange={(e) => {
+                  setPage(1);
+                  setSort(e.target.value);
+                }}
+                className="tasty-input"
+              >
+                <option value="rating">Top Rated</option>
+                <option value="createdAt">Newest</option>
+                <option value="minOrder">Lowest Min Order</option>
+                <option value="RestaurantName">Name (A-Z)</option>
+              </Form.Select>
+            </div>
+          </Col>
 
-        <button
-          onClick={() => {
-            setPage(1);
-            setOnlyOpen(!onlyOpen);
-          }}
-          className={`rounded-xl border px-4 py-2.5 text-sm font-semibold transition ${
-            onlyOpen
-              ? "border-brand-green bg-brand-greenLight text-brand-green"
-              : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50"
-          }`}
-        >
-          {onlyOpen ? "✓ Open Now Only" : "Show Open Only"}
-        </button>
+          <Col xs={12} lg={2}>
+            <button
+              type="button"
+              onClick={() => {
+                setPage(1);
+                setOnlyOpen(!onlyOpen);
+              }}
+              className="btn-tasty-secondary w-100"
+              style={{
+                borderColor: onlyOpen ? "var(--brand-green)" : undefined,
+                backgroundColor: onlyOpen ? "var(--brand-green-light)" : undefined,
+                color: onlyOpen ? "var(--brand-green)" : undefined,
+              }}
+            >
+              {onlyOpen ? "✓ Open Now Only" : "Show Open Only"}
+            </button>
+          </Col>
+        </Row>
       </div>
 
-      {/* Results */}
-      <div className="mt-8">
+      <div className="mt-4 pt-2">
         {loading ? (
           <CardSkeletonGrid count={8} />
         ) : restaurants.length === 0 ? (
-          <div className="rounded-2xl border border-zinc-100 bg-white p-14 text-center">
-            <p className="text-base font-bold text-zinc-800">
-              No restaurants found
-            </p>
-            <p className="mt-1 text-sm text-zinc-500">
+          <div className="tasty-card p-5 text-center">
+            <p className="fw-bold mb-1">No restaurants found</p>
+            <p className="text-muted-sm mb-0">
               Try clearing your search or city filter.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <Row className="g-4">
             {restaurants.map((r) => (
-              <RestaurantCard key={r._id} restaurant={r} />
+              <Col key={r._id} xs={12} sm={6} lg={3}>
+                <RestaurantCard restaurant={r} />
+              </Col>
             ))}
-          </div>
+          </Row>
         )}
       </div>
 
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="mt-10 flex items-center justify-center gap-2">
-          <button
-            disabled={page <= 1}
-            onClick={() => setPage((p) => p - 1)}
-            className="btn-secondary px-4 py-2 text-xs disabled:opacity-40"
-          >
-            Previous
-          </button>
-          <span className="px-3 text-sm font-semibold text-zinc-600">
-            Page {page} of {totalPages}
-          </span>
-          <button
-            disabled={page >= totalPages}
-            onClick={() => setPage((p) => p + 1)}
-            className="btn-secondary px-4 py-2 text-xs disabled:opacity-40"
-          >
-            Next
-          </button>
-        </div>
-      )}
+      <PagePagination
+        page={page}
+        totalPages={totalPages}
+        onPageChange={setPage}
+      />
     </div>
   );
 }

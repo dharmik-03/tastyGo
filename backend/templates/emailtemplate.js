@@ -23,7 +23,7 @@ const welcomeEmail = (name) => {
     <tr>
       <td align="center">
 
-        <!-- Main Container -->
+        
         <table width="600" cellpadding="0" cellspacing="0" border="0"
           style="
             max-width: 600px;
@@ -33,7 +33,7 @@ const welcomeEmail = (name) => {
             overflow: hidden;
           ">
 
-          <!-- Header -->
+          
           <tr>
             <td align="center"
               style="
@@ -62,7 +62,7 @@ const welcomeEmail = (name) => {
             </td>
           </tr>
 
-          <!-- Welcome Section -->
+          
           <tr>
             <td style="padding: 40px 35px 20px;">
 
@@ -97,7 +97,7 @@ const welcomeEmail = (name) => {
             </td>
           </tr>
 
-          <!-- Features -->
+          
           <tr>
             <td style="padding: 10px 35px 25px;">
 
@@ -109,7 +109,7 @@ const welcomeEmail = (name) => {
                 Everything you need, in one place 🍽️
               </h3>
 
-              <!-- Feature 1 -->
+              
               <table width="100%" cellpadding="0" cellspacing="0"
                 style="margin-bottom: 15px;">
 
@@ -149,7 +149,7 @@ const welcomeEmail = (name) => {
 
               </table>
 
-              <!-- Feature 2 -->
+              
               <table width="100%" cellpadding="0" cellspacing="0"
                 style="margin-bottom: 15px;">
 
@@ -189,7 +189,7 @@ const welcomeEmail = (name) => {
 
               </table>
 
-              <!-- Feature 3 -->
+              
               <table width="100%" cellpadding="0" cellspacing="0">
 
                 <tr>
@@ -231,7 +231,7 @@ const welcomeEmail = (name) => {
             </td>
           </tr>
 
-          <!-- CTA -->
+          
           <tr>
             <td align="center" style="padding: 10px 35px 40px;">
 
@@ -260,7 +260,7 @@ const welcomeEmail = (name) => {
             </td>
           </tr>
 
-          <!-- Bottom Message -->
+          
           <tr>
             <td style="
               padding: 25px 35px;
@@ -287,7 +287,7 @@ const welcomeEmail = (name) => {
             </td>
           </tr>
 
-          <!-- Footer -->
+          
           <tr>
             <td align="center" style="padding: 20px;">
 

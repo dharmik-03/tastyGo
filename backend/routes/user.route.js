@@ -36,13 +36,11 @@ router.patch("/change-password", auth, userController.changePassword);
 router.post("/forgot-password", authLimiter, userController.forgotPassword);
 router.post("/reset-password", authLimiter, userController.resetPassword);
 
-// Address management
 router.get("/addresses", auth, userController.getAddresses);
 router.post("/addresses", auth, userController.addAddress);
 router.patch("/addresses/:addressId", auth, userController.updateAddress);
 router.delete("/addresses/:addressId", auth, userController.deleteAddress);
 
-// Wishlist
 router.get("/wishlist", auth, userController.getWishlist);
 router.post("/wishlist/toggle/:foodId", auth, userController.toggleWishlist);
 

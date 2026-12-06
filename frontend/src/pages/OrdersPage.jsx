@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
+import { Row, Col } from "react-bootstrap";
 import {
   Package,
   Clock,
@@ -39,7 +40,6 @@ export default function OrdersPage() {
 
   useEffect(() => {
     fetchOrders();
-    // Poll every 20 seconds so live order status updates automatically
     const interval = setInterval(fetchOrders, 20000);
     return () => clearInterval(interval);
   }, []);
@@ -59,29 +59,34 @@ export default function OrdersPage() {
   if (loading) return <LoadingSpinner text="Loading your orders..." />;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <div className="flex items-center justify-between">
+    <div className="container-tasty py-5" style={{ maxWidth: "64rem" }}>
+      <div className="d-flex align-items-center justify-content-between">
         <div>
-          <h1 className="text-3xl font-extrabold text-zinc-900">My Orders</h1>
-          <p className="mt-1 text-sm text-zinc-500">
+          <h1 className="h2 fw-bold mb-1">My Orders</h1>
+          <p className="text-muted-sm mb-0">
             Track live delivery status and view past order receipts
           </p>
         </div>
-        <button onClick={fetchOrders} className="btn-secondary text-xs">
-          <RefreshCw className="h-3.5 w-3.5" /> Refresh
+        <button
+          type="button"
+          onClick={fetchOrders}
+          className="btn-tasty-secondary"
+          style={{ fontSize: "0.75rem", padding: "0.5rem 1rem" }}
+        >
+          <RefreshCw size={14} /> Refresh
         </button>
       </div>
 
       {orders.length === 0 ? (
-        <div className="card-surface mt-8 p-14 text-center">
-          <Package className="mx-auto h-12 w-12 text-zinc-300" />
-          <h3 className="mt-4 text-lg font-bold text-zinc-900">No orders yet</h3>
-          <p className="mt-1 text-sm text-zinc-500">
+        <div className="tasty-card mt-4 p-5 text-center">
+          <Package size={48} className="text-secondary opacity-50 mx-auto" />
+          <h3 className="h5 fw-bold mt-3">No orders yet</h3>
+          <p className="text-muted-sm mt-1 mb-0">
             Your placed orders will appear here with live tracking.
           </p>
         </div>
       ) : (
-        <div className="mt-8 space-y-6">
+        <div className="d-flex flex-column gap-4 mt-4">
           {orders.map((order) => {
             const currentStepIdx = STEPS.findIndex(
               (s) => s.key === order.orderStatus
@@ -89,43 +94,46 @@ export default function OrdersPage() {
             const isCancelled = order.orderStatus === "cancelled";
 
             return (
-              <div key={order._id} className="card-surface overflow-hidden p-6">
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-100 pb-4">
-                  <div className="flex items-center gap-3">
+              <div key={order._id} className="tasty-card p-4">
+                <div className="d-flex flex-wrap align-items-start justify-content-between gap-3 border-bottom pb-3">
+                  <div className="d-flex align-items-center gap-3">
                     {order.restaurant?.Image && (
                       <img
                         src={order.restaurant.Image}
                         alt={order.restaurant.RestaurantName}
-                        className="h-14 w-14 rounded-xl object-cover"
+                        className="rounded-3 object-fit-cover"
+                        style={{ width: "3.5rem", height: "3.5rem" }}
                       />
                     )}
                     <div>
-                      <h3 className="text-lg font-bold text-zinc-900">
+                      <h3 className="h5 fw-bold mb-1">
                         {order.restaurant?.RestaurantName || "Restaurant"}
                       </h3>
-                      <p className="text-xs text-zinc-500">
+                      <p className="text-muted-xs mb-0">
                         Order #{order._id.slice(-6).toUpperCase()} •{" "}
                         {new Date(order.createdAt).toLocaleString()}
                       </p>
                     </div>
                   </div>
 
-                  <div className="text-right">
-                    <p className="text-xl font-extrabold text-zinc-900">
-                      ₹{order.totalAmount}
-                    </p>
-                    <div className="mt-1 flex items-center justify-end gap-2">
-                      <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold uppercase text-zinc-700">
+                  <div className="text-end">
+                    <p className="fs-5 fw-bold mb-1">₹{order.totalAmount}</p>
+                    <div className="d-flex align-items-center justify-content-end gap-2">
+                      <span
+                        className="tasty-pill tasty-pill-slate text-uppercase"
+                        style={{ fontSize: "0.6875rem" }}
+                      >
                         {order.paymentMethod} • {order.paymentStatus}
                       </span>
                       <span
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ${
+                        className={`tasty-pill text-uppercase ${
                           isCancelled
-                            ? "bg-red-50 text-red-600"
+                            ? "tasty-pill-red"
                             : order.orderStatus === "delivered"
-                              ? "bg-brand-greenLight text-brand-green"
-                              : "bg-brand-orangeLight text-brand-orange"
+                              ? "tasty-pill-green"
+                              : "tasty-pill-orange"
                         }`}
+                        style={{ fontSize: "0.6875rem" }}
                       >
                         {order.orderStatus.replace(/_/g, " ")}
                       </span>
@@ -133,66 +141,65 @@ export default function OrdersPage() {
                   </div>
                 </div>
 
-                {/* Live status progress bar */}
                 {isCancelled ? (
-                  <div className="mt-4 flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
-                    <XCircle className="h-4 w-4 shrink-0" />
+                  <div className="mt-3 rounded-3 bg-danger-subtle text-danger px-3 py-2 small fw-medium d-flex align-items-center gap-2">
+                    <XCircle size={16} className="flex-shrink-0" />
                     Order Cancelled
                     {order.rejectionReason ? `: ${order.rejectionReason}` : ""}
                   </div>
                 ) : (
-                  <div className="mt-6 grid grid-cols-5 gap-2">
+                  <Row className="g-2 mt-3 text-center">
                     {STEPS.map((step, idx) => {
                       const Icon = step.icon;
                       const reached = idx <= currentStepIdx;
                       return (
-                        <div key={step.key} className="text-center">
+                        <Col key={step.key}>
                           <div
-                            className={`mx-auto flex h-9 w-9 items-center justify-center rounded-full border-2 transition ${
-                              reached
-                                ? "border-brand-green bg-brand-green text-white"
-                                : "border-zinc-200 bg-white text-zinc-400"
+                            className={`order-step-circle ${
+                              reached ? "reached" : ""
                             }`}
                           >
-                            <Icon className="h-4 w-4" />
+                            <Icon size={16} />
                           </div>
                           <p
-                            className={`mt-1.5 text-[10px] leading-tight font-semibold sm:text-[11px] ${
-                              reached ? "text-zinc-900" : "text-zinc-400"
+                            className={`mt-2 mb-0 fw-semibold ${
+                              reached ? "text-dark" : "text-secondary"
                             }`}
+                            style={{ fontSize: "0.6875rem", lineHeight: 1.2 }}
                           >
                             {step.label}
                           </p>
-                        </div>
+                        </Col>
                       );
                     })}
-                  </div>
+                  </Row>
                 )}
 
-                {/* Items */}
-                <div className="mt-5 rounded-xl bg-slate-50 p-4 text-sm">
-                  <div className="space-y-1.5">
+                <div className="mt-4 rounded-3 bg-light p-3 small">
+                  <div className="d-flex flex-column gap-1">
                     {order.items?.map((it, idx) => (
-                      <div key={idx} className="flex justify-between">
-                        <span className="text-zinc-700">
+                      <div key={idx} className="d-flex justify-content-between">
+                        <span className="text-secondary">
                           {it.quantity} × {it.food?.name || "Food Item"}
                         </span>
-                        <span className="font-semibold text-zinc-900">
+                        <span className="fw-semibold">
                           ₹{(it.price || it.food?.price || 0) * it.quantity}
                         </span>
                       </div>
                     ))}
                   </div>
-                  <p className="mt-3 border-t border-zinc-200 pt-2 text-xs text-zinc-500">
+                  <p className="mt-3 pt-2 border-top text-muted-xs mb-0">
                     Delivering to: {order.deliveryAddress} ({order.phone})
                   </p>
                 </div>
 
                 {["pending", "confirmed"].includes(order.orderStatus) && (
-                  <div className="mt-4 flex justify-end">
+                  <div className="d-flex justify-content-end mt-3">
                     <button
+                      type="button"
                       onClick={() => handleCancelOrder(order._id)}
-                      className="btn-secondary border-red-200 text-xs text-red-600 hover:bg-red-50"
+                      className="btn-tasty-secondary border-danger-subtle text-danger"
+                      style={{ fontSize: "0.75rem", padding: "0.45rem 1rem" }}
                     >
                       Cancel Order
                     </button>

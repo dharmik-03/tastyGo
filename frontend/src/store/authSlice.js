@@ -1,6 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-// Load saved session from localStorage so login persists on refresh
 const savedUser = (() => {
   try {
     const raw = localStorage.getItem("tastygo_user");

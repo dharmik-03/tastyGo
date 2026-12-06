@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { Card } from "react-bootstrap";
 import { Heart, Plus, Minus, Star, Clock } from "lucide-react";
 import { addToCart, updateQuantity, setCartDrawer } from "../store/cartSlice";
 import { showToast } from "../store/toastSlice";
@@ -47,109 +48,94 @@ export default function FoodCard({ food, isWishlisted = false, onToggleWishlist 
   };
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-100 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-cardHover">
-      <Link to={`/foods/${food._id}`} className="relative block h-44 overflow-hidden bg-zinc-100">
+    <Card className="food-card border-0">
+      <Link to={`/foods/${food._id}`} className="food-card-media">
         <img
           src={food.image?.[0] || FALLBACK_FOOD}
           alt={food.name}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="card-zoom-img"
           loading="lazy"
         />
 
-        {/* Veg / Non-Veg indicator */}
         <div
           title={food.isVeg !== false ? "Vegetarian" : "Non-Vegetarian"}
-          className="absolute left-3 top-3 flex h-6 w-6 items-center justify-center rounded-md bg-white/95 shadow-sm"
+          className="veg-indicator-box"
         >
           <span
-            className={`h-2.5 w-2.5 rounded-full ${
-              food.isVeg !== false ? "bg-brand-green" : "bg-red-600"
-            }`}
+            className={`veg-dot ${food.isVeg !== false ? "veg" : "nonveg"}`}
           />
         </div>
 
-        {/* Discount badge */}
         {food.discountPrice && food.discountPrice < food.price && (
-          <span className="absolute bottom-3 left-3 rounded-full bg-brand-orange px-2.5 py-0.5 text-[11px] font-bold text-white shadow">
+          <span className="discount-badge-overlay">
             {Math.round(((food.price - food.discountPrice) / food.price) * 100)}% OFF
           </span>
         )}
 
         {!food.isAvailable && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/55 backdrop-blur-[1px]">
-            <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-zinc-900">
+          <div className="unavailable-overlay">
+            <span className="tasty-pill bg-white text-dark">
               Currently Unavailable
             </span>
           </div>
         )}
       </Link>
 
-      {/* Wishlist heart */}
-      {onToggleWishlist && (
-        <button
-          onClick={() => onToggleWishlist(food._id)}
-          aria-label="Toggle wishlist"
-          className="absolute right-3 top-3 hidden"
-        />
-      )}
-
-      <div className="relative flex flex-1 flex-col p-4">
-        <div className="flex items-start justify-between gap-2">
-          <Link to={`/foods/${food._id}`} className="flex-1">
-            <h3 className="line-clamp-1 text-base font-bold text-zinc-900 group-hover:text-brand-orange">
-              {food.name}
-            </h3>
+      <Card.Body className="p-3 d-flex flex-column flex-grow-1">
+        <div className="d-flex align-items-start justify-content-between gap-2">
+          <Link to={`/foods/${food._id}`} className="flex-grow-1 min-w-0">
+            <h3 className="card-title-link mb-0">{food.name}</h3>
           </Link>
 
           {onToggleWishlist && (
             <button
+              type="button"
               onClick={() => onToggleWishlist(food._id)}
               title={isWishlisted ? "Remove from wishlist" : "Save to wishlist"}
-              className="rounded-full p-1.5 text-zinc-400 transition hover:bg-rose-50 hover:text-rose-500"
+              className="wishlist-icon-btn"
             >
               <Heart
-                className={`h-4 w-4 ${
-                  isWishlisted ? "fill-rose-500 text-rose-500" : ""
-                }`}
+                size={16}
+                fill={isWishlisted ? "#f43f5e" : "none"}
+                color={isWishlisted ? "#f43f5e" : "currentColor"}
               />
             </button>
           )}
         </div>
 
-        <p className="mt-0.5 text-xs font-medium text-zinc-500">
+        <p className="text-muted-xs fw-medium mt-1 mb-0">
           {food.restaurantName?.RestaurantName || "TastyGo Partner"}
         </p>
 
-        <p className="mt-2 line-clamp-2 text-xs text-zinc-500">
+        <p className="text-muted-xs line-clamp-2-text mt-2 mb-0">
           {food.description}
         </p>
 
-        <div className="mt-3 flex items-center gap-3 text-xs text-zinc-500">
-          <span className="flex items-center gap-1 font-semibold text-zinc-700">
-            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+        <div className="d-flex align-items-center gap-3 mt-3 text-muted-xs">
+          <span className="d-flex align-items-center gap-1 fw-semibold text-dark">
+            <Star size={14} fill="#fbbf24" color="#fbbf24" />
             {food.rating ? food.rating.toFixed(1) : "4.5"}
           </span>
-          <span className="flex items-center gap-1">
-            <Clock className="h-3.5 w-3.5 text-zinc-400" />
+          <span className="d-flex align-items-center gap-1">
+            <Clock size={14} />
             {food.prepTime || "15-20 mins"}
           </span>
         </div>
 
-        <div className="mt-auto flex items-center justify-between pt-4">
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-lg font-extrabold text-zinc-900">
-              ₹{effectivePrice}
-            </span>
+        <div className="mt-auto pt-3 d-flex align-items-center justify-content-between">
+          <div className="d-flex align-items-baseline gap-2">
+            <span className="fs-5 fw-bold text-dark">₹{effectivePrice}</span>
             {food.discountPrice && food.discountPrice < food.price && (
-              <span className="text-xs text-zinc-400 line-through">
+              <span className="text-muted-xs text-decoration-line-through">
                 ₹{food.price}
               </span>
             )}
           </div>
 
           {inCart ? (
-            <div className="flex items-center gap-2 rounded-xl border border-brand-orange bg-brand-orangeLight px-2 py-1">
+            <div className="qty-stepper orange">
               <button
+                type="button"
                 onClick={() =>
                   dispatch(
                     updateQuantity({
@@ -158,14 +144,18 @@ export default function FoodCard({ food, isWishlisted = false, onToggleWishlist 
                     })
                   )
                 }
-                className="rounded-lg p-1 text-brand-orange hover:bg-white"
+                className="qty-btn"
               >
-                <Minus className="h-3.5 w-3.5" />
+                <Minus size={14} />
               </button>
-              <span className="min-w-[18px] text-center text-sm font-bold text-brand-orange">
+              <span
+                className="fw-bold small text-center"
+                style={{ minWidth: "18px" }}
+              >
                 {inCart.quantity}
               </span>
               <button
+                type="button"
                 onClick={() =>
                   dispatch(
                     updateQuantity({
@@ -174,23 +164,25 @@ export default function FoodCard({ food, isWishlisted = false, onToggleWishlist 
                     })
                   )
                 }
-                className="rounded-lg p-1 text-brand-orange hover:bg-white"
+                className="qty-btn"
               >
-                <Plus className="h-3.5 w-3.5" />
+                <Plus size={14} />
               </button>
             </div>
           ) : (
             <button
+              type="button"
               onClick={handleAdd}
               disabled={!food.isAvailable}
-              className="btn-primary px-3.5 py-2 text-xs"
+              className="btn-tasty-primary"
+              style={{ padding: "0.45rem 0.9rem", fontSize: "0.75rem" }}
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus size={14} />
               Add
             </button>
           )}
         </div>
-      </div>
-    </div>
+      </Card.Body>
+    </Card>
   );
 }

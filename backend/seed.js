@@ -55,7 +55,6 @@ async function seed() {
       { upsert: true }
     );
 
-    // 1. Users (admin, provider, customer)
     const admin = await User.create({
       name: "Admin Dharmik",
       email: "admin@tastygo.com",
@@ -106,7 +105,6 @@ async function seed() {
       ],
     });
 
-    // 2. Categories
     const categoryData = [
       {
         name: "gujrati",
@@ -150,7 +148,6 @@ async function seed() {
       catMap[c.name] = c._id;
     });
 
-    // 3. Restaurants
     const restaurants = await Restaurant.insertMany([
       {
         RestaurantName: "Spice Garden Kitchen",
@@ -243,7 +240,6 @@ async function seed() {
       status: "approved",
     });
 
-    // 4. Foods
     const foods = await Food.insertMany([
       {
         name: "Paneer Butter Masala & Garlic Naan",
@@ -395,7 +391,6 @@ async function seed() {
       },
     ]);
 
-    // 5. Coupons
     await Coupon.insertMany([
       {
         code: "TASTY50",
@@ -420,7 +415,6 @@ async function seed() {
       },
     ]);
 
-    // 6. Sample Orders & Payments
     const sampleOrder = await Order.create({
       customerName: customer._id,
       restaurant: restaurants[0]._id,
@@ -460,7 +454,6 @@ async function seed() {
       paidAt: new Date(),
     });
 
-    // 7. Sample Reviews
     await Review.insertMany([
       {
         user: customer._id,

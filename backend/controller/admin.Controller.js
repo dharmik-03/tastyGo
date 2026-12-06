@@ -8,6 +8,7 @@ import Payment from "../model/payment.model.js";
 import Review from "../model/review.model.js";
 import Setting from "../model/setting.model.js";
 import httpError from "../middlewares/httpError.js";
+import { createLast7DaysMap } from "../utils/helpers.js";
 
 const getAll = async function (req, res, next) {
   try {
@@ -96,14 +97,7 @@ const getStats = async function (req, res, next) {
       }
     });
 
-    // Last 7 days revenue & orders timeline
-    const timelineMap = {};
-    for (let i = 6; i >= 0; i--) {
-      const d = new Date();
-      d.setDate(d.getDate() - i);
-      const key = d.toISOString().slice(0, 10);
-      timelineMap[key] = { date: key, revenue: 0, orders: 0 };
-    }
+    const timelineMap = createLast7DaysMap();
     nonCancelled.forEach((o) => {
       const key = new Date(o.createdAt).toISOString().slice(0, 10);
       if (timelineMap[key]) {
@@ -112,7 +106,6 @@ const getStats = async function (req, res, next) {
       }
     });
 
-    // Top restaurants by revenue
     const restMap = {};
     nonCancelled.forEach((o) => {
       const rId = o.restaurant?._id?.toString() || o.restaurant?.toString();

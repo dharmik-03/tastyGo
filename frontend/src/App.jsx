@@ -31,7 +31,6 @@ export default function App() {
   const dispatch = useDispatch();
   const token = useSelector((state) => state.auth.token);
 
-  // Verify saved token with backend on startup
   useEffect(() => {
     if (!token) return;
     api
@@ -48,14 +47,13 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <div className="flex min-h-screen flex-col">
+      <div className="app-shell">
         <Navbar />
         <CartDrawer />
         <ToastContainer />
 
-        <main className="flex-1">
+        <main className="app-main">
           <Routes>
-            {/* Public Customer Routes */}
             <Route path="/" element={<HomePage />} />
             <Route path="/restaurants" element={<RestaurantsPage />} />
             <Route path="/restaurants/:id" element={<RestaurantDetailsPage />} />
@@ -63,12 +61,10 @@ export default function App() {
             <Route path="/foods/:id" element={<FoodDetailsPage />} />
             <Route path="/cart" element={<CartPage />} />
 
-            {/* Auth Routes */}
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
-            {/* Protected Customer Routes */}
             <Route
               path="/checkout"
               element={
@@ -110,7 +106,6 @@ export default function App() {
               }
             />
 
-            {/* Role-Protected Dashboards */}
             <Route
               path="/admin"
               element={
@@ -128,13 +123,12 @@ export default function App() {
               }
             />
 
-            {/* Fallback */}
             <Route
               path="*"
               element={
-                <div className="py-24 text-center">
-                  <h1 className="text-4xl font-extrabold text-zinc-900">404</h1>
-                  <p className="mt-2 text-sm text-zinc-500">Page not found</p>
+                <div className="py-5 my-5 text-center">
+                  <h1 className="display-5 fw-bold">404</h1>
+                  <p className="text-muted-sm mt-2">Page not found</p>
                 </div>
               }
             />

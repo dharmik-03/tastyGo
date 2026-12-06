@@ -104,7 +104,6 @@ const update = async function (req, res, next) {
       req.user.Role === "provider" &&
       existingFood.owner?.toString() !== req.user._id.toString()
     ) {
-      // Also allow if user owns the restaurant
       const rest = await restaurantModel.findById(existingFood.restaurantName);
       if (!rest || rest.Owner?.toString() !== req.user._id.toString()) {
         return next(new httpError("Not authorized to update this food item", 403));

@@ -4,6 +4,7 @@ import Review from "../model/review.model.js";
 import Order from "../model/order.Model.js";
 import httpError from "../middlewares/httpError.js";
 import cloudinary from "../config/cloudinary.js";
+import { createLast7DaysMap } from "../utils/helpers.js";
 
 const add = async (req, res, next) => {
   try {
@@ -348,14 +349,7 @@ const getProviderAnalytics = async (req, res, next) => {
       }
     });
 
-    // Daily earnings last 7 days
-    const dailyMap = {};
-    for (let i = 6; i >= 0; i--) {
-      const d = new Date();
-      d.setDate(d.getDate() - i);
-      const key = d.toISOString().slice(0, 10);
-      dailyMap[key] = { date: key, revenue: 0, orders: 0 };
-    }
+    const dailyMap = createLast7DaysMap();
 
     nonCancelledOrders.forEach((o) => {
       const key = new Date(o.createdAt).toISOString().slice(0, 10);
@@ -367,7 +361,6 @@ const getProviderAnalytics = async (req, res, next) => {
       }
     });
 
-    // Top selling foods
     const foodSales = {};
     nonCancelledOrders.forEach((o) => {
       (o.items || []).forEach((item) => {

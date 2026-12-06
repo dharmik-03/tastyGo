@@ -1,0 +1,39 @@
+:root {
+  --brand-orange: #ff5a1f;
+  --brand-orange-dark: #e0440f;
+  --brand-orange-light: #fff2ed;
+  --brand-green: #16a34a;
+  --brand-green-light: #ecfdf5;
+
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-dark: #09090b;
+
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --text-subtle: #a1a1aa;
+
+  --border-light: #f4f4f5;
+  --border-default: #e4e4e7;
+
+  --shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-card: 0 4px 20px -2px rgba(24, 24, 27, 0.06);
+  --shadow-card-hover: 0 12px 30px -4px rgba(255, 90, 31, 0.14);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+
+  --font-sans: "Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif;
+
+  
+  --bs-body-font-family: var(--font-sans);
+  --bs-body-bg: var(--bg-page);
+  --bs-body-color: var(--text-primary);
+  --bs-primary: var(--brand-orange);
+  --bs-primary-rgb: 255, 90, 31;
+}

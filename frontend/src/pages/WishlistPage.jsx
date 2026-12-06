@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
+import { Row, Col } from "react-bootstrap";
 import { Heart } from "lucide-react";
 import api, { getErrorMessage } from "../api/axios";
 import FoodCard from "../components/FoodCard";
@@ -40,36 +41,35 @@ export default function WishlistPage() {
   if (loading) return <LoadingSpinner text="Loading your saved dishes..." />;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-extrabold text-zinc-900">Your Wishlist</h1>
-      <p className="mt-1 text-sm text-zinc-500">
+    <div className="container-tasty py-5">
+      <h1 className="h2 fw-bold mb-1">Your Wishlist</h1>
+      <p className="text-muted-sm mb-4">
         Dishes you've saved for quick reordering
       </p>
 
       {wishlist.length === 0 ? (
-        <div className="card-surface mt-8 p-14 text-center">
-          <Heart className="mx-auto h-12 w-12 text-zinc-300" />
-          <h3 className="mt-4 text-lg font-bold text-zinc-900">
-            Nothing saved yet
-          </h3>
-          <p className="mt-1 text-sm text-zinc-500">
+        <div className="tasty-card p-5 text-center">
+          <Heart size={48} className="text-secondary opacity-50 mx-auto" />
+          <h3 className="h5 fw-bold mt-3">Nothing saved yet</h3>
+          <p className="text-muted-sm mt-1">
             Tap the heart icon on any dish to keep it in your favorites.
           </p>
-          <Link to="/foods" className="btn-primary mt-6">
+          <Link to="/foods" className="btn-tasty-primary mt-3">
             Explore Dishes
           </Link>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <Row className="g-4">
           {wishlist.map((food) => (
-            <FoodCard
-              key={food._id}
-              food={food}
-              isWishlisted={true}
-              onToggleWishlist={handleToggle}
-            />
+            <Col key={food._id} xs={12} sm={6} lg={3}>
+              <FoodCard
+                food={food}
+                isWishlisted={true}
+                onToggleWishlist={handleToggle}
+              />
+            </Col>
           ))}
-        </div>
+        </Row>
       )}
     </div>
   );

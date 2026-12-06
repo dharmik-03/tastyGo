@@ -1,14 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  Star,
-  Clock,
-  MapPin,
-  Phone,
-  Search,
-  MessageSquare,
-} from "lucide-react";
+import { Row, Col, Form } from "react-bootstrap";
+import { Star, Clock, MapPin, Phone, Search, MessageSquare } from "lucide-react";
 import api, { getErrorMessage } from "../api/axios";
 import FoodCard from "../components/FoodCard";
 import LoadingSpinner from "../components/LoadingSpinner";
@@ -29,7 +23,6 @@ export default function RestaurantDetailsPage() {
   const [menuSearch, setMenuSearch] = useState("");
   const [vegOnly, setVegOnly] = useState(false);
 
-  // Review form state
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
   const [submittingReview, setSubmittingReview] = useState(false);
@@ -76,7 +69,9 @@ export default function RestaurantDetailsPage() {
   const handleReviewSubmit = async (e) => {
     e.preventDefault();
     if (!isAuthenticated) {
-      dispatch(showToast({ message: "Please sign in to post a review", type: "info" }));
+      dispatch(
+        showToast({ message: "Please sign in to post a review", type: "info" })
+      );
       navigate("/login");
       return;
     }
@@ -103,8 +98,8 @@ export default function RestaurantDetailsPage() {
 
   if (!restaurant) {
     return (
-      <div className="mx-auto max-w-4xl px-4 py-20 text-center">
-        <h2 className="text-2xl font-bold">Restaurant not found</h2>
+      <div className="container-tasty py-5 text-center">
+        <h2 className="h4 fw-bold">Restaurant not found</h2>
       </div>
     );
   }
@@ -118,40 +113,45 @@ export default function RestaurantDetailsPage() {
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      {/* Restaurant Hero Banner */}
-      <div className="overflow-hidden rounded-3xl border border-zinc-100 bg-white shadow-card">
-        <div className="relative h-60 sm:h-72">
+    <div className="container-tasty py-4">
+      <div className="tasty-card overflow-hidden">
+        <div className="restaurant-hero-media">
           <img
             src={restaurant.Image}
             alt={restaurant.RestaurantName}
-            className="h-full w-full object-cover"
+            className="w-100 h-100 object-fit-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
-          <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4 text-white">
+          <div className="restaurant-hero-gradient" />
+
+          <div
+            className="position-absolute bottom-0 start-0 end-0 p-4 d-flex flex-wrap align-items-end justify-content-between gap-3 text-white"
+          >
             <div>
               <span
-                className={`inline-block rounded-full px-3 py-1 text-xs font-bold ${
-                  restaurant.isOpen ? "bg-brand-green" : "bg-zinc-700"
-                }`}
+                className="tasty-pill text-white"
+                style={{
+                  backgroundColor: restaurant.isOpen
+                    ? "var(--brand-green)"
+                    : "#3f3f46",
+                }}
               >
                 {restaurant.isOpen ? "Open Now" : "Closed"}
               </span>
-              <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">
+              <h1 className="h2 fw-bold mt-2 mb-1 text-white">
                 {restaurant.RestaurantName}
               </h1>
-              <p className="mt-1 text-sm text-white/85">
+              <p className="small mb-0" style={{ color: "rgba(255,255,255,0.85)" }}>
                 {restaurant.cuisines?.join(" • ") || "Multi-Cuisine Kitchen"}
               </p>
             </div>
 
-            <div className="flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-2.5 text-zinc-900 shadow-lg">
-              <Star className="h-5 w-5 fill-amber-400 text-amber-400" />
+            <div className="d-flex align-items-center gap-2 rounded-4 bg-white px-3 py-2 text-dark shadow">
+              <Star size={20} fill="#fbbf24" color="#fbbf24" />
               <div>
-                <p className="text-base font-extrabold leading-none">
+                <p className="fw-bold mb-0 lh-1">
                   {restaurant.rating ? restaurant.rating.toFixed(1) : "New"}
                 </p>
-                <p className="text-[11px] text-zinc-500">
+                <p className="text-muted-xs mb-0" style={{ fontSize: "0.6875rem" }}>
                   {restaurant.numReviews || 0} reviews
                 </p>
               </div>
@@ -159,108 +159,107 @@ export default function RestaurantDetailsPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 border-t border-zinc-100 bg-slate-50/70 px-6 py-4 text-sm text-zinc-600 sm:grid-cols-3">
-          <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-brand-orange shrink-0" />
-            <span>
-              {restaurant.Location}, {restaurant.City}, {restaurant.State}
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Clock className="h-4 w-4 text-brand-green shrink-0" />
-            <span>
-              {restaurant.OpeningTime} – {restaurant.ClosingTime} •{" "}
-              {restaurant.deliveryTime || "25-35 mins"}
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Phone className="h-4 w-4 text-brand-orange shrink-0" />
-            <span>
-              {restaurant.ContactNumber} • Min order ₹{restaurant.minOrder ?? 99}
-            </span>
-          </div>
+        <div className="border-top bg-light px-4 py-3 small text-secondary">
+          <Row className="g-2">
+            <Col md={4} className="d-flex align-items-center gap-2">
+              <MapPin size={16} className="text-brand-orange flex-shrink-0" />
+              <span>
+                {restaurant.Location}, {restaurant.City}, {restaurant.State}
+              </span>
+            </Col>
+            <Col md={4} className="d-flex align-items-center gap-2">
+              <Clock size={16} className="text-brand-green flex-shrink-0" />
+              <span>
+                {restaurant.OpeningTime} – {restaurant.ClosingTime} •{" "}
+                {restaurant.deliveryTime || "25-35 mins"}
+              </span>
+            </Col>
+            <Col md={4} className="d-flex align-items-center gap-2">
+              <Phone size={16} className="text-brand-orange flex-shrink-0" />
+              <span>
+                {restaurant.ContactNumber} • Min order ₹{restaurant.minOrder ?? 99}
+              </span>
+            </Col>
+          </Row>
         </div>
       </div>
 
-      {/* Menu Section */}
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-        <h2 className="text-2xl font-extrabold text-zinc-900">
-          Menu ({filteredFoods.length})
-        </h2>
+      <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-5">
+        <h2 className="h4 fw-bold mb-0">Menu ({filteredFoods.length})</h2>
 
-        <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
-          <div className="relative flex-1 sm:w-64 sm:flex-initial">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
-            <input
+        <div className="d-flex flex-wrap align-items-center gap-2 w-100 w-sm-auto" style={{ maxWidth: "24rem" }}>
+          <div className="input-icon-wrap flex-grow-1">
+            <Search size={16} className="input-icon-left" />
+            <Form.Control
               type="text"
               value={menuSearch}
               onChange={(e) => setMenuSearch(e.target.value)}
               placeholder="Search e.g. Margherita, Tiramisu..."
-              className="input-field py-2 pl-10"
+              className="tasty-input has-icon-left tasty-input-sm"
             />
           </div>
           <button
+            type="button"
             onClick={() => setVegOnly(!vegOnly)}
-            className={`flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold ${
-              vegOnly
-                ? "border-brand-green bg-brand-greenLight text-brand-green"
-                : "border-zinc-200 bg-white text-zinc-600"
-            }`}
+            className="btn-tasty-secondary flex-shrink-0"
+            style={{
+              padding: "0.45rem 0.9rem",
+              fontSize: "0.75rem",
+              borderColor: vegOnly ? "var(--brand-green)" : undefined,
+              backgroundColor: vegOnly ? "var(--brand-green-light)" : undefined,
+              color: vegOnly ? "var(--brand-green)" : undefined,
+            }}
           >
-            <span className="h-2.5 w-2.5 rounded-full bg-brand-green" />
+            <span className="veg-dot veg" />
             Veg Only
           </button>
         </div>
       </div>
 
       {filteredFoods.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-zinc-100 bg-white p-12 text-center text-sm text-zinc-500">
+        <div className="tasty-card mt-4 p-5 text-center text-muted-sm">
           No matching dishes in this restaurant.
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <Row className="g-4 mt-1">
           {filteredFoods.map((item) => (
-            <FoodCard
-              key={item._id}
-              food={{ ...item, restaurantName: restaurant }}
-              isWishlisted={wishlistIds.includes(item._id)}
-              onToggleWishlist={handleToggleWishlist}
-            />
+            <Col key={item._id} xs={12} sm={6} lg={3}>
+              <FoodCard
+                food={{ ...item, restaurantName: restaurant }}
+                isWishlisted={wishlistIds.includes(item._id)}
+                onToggleWishlist={handleToggleWishlist}
+              />
+            </Col>
           ))}
-        </div>
+        </Row>
       )}
 
-      {/* Reviews Section */}
-      <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <div className="card-surface p-6">
-            <h3 className="flex items-center gap-2 text-lg font-bold text-zinc-900">
-              <MessageSquare className="h-5 w-5 text-brand-orange" />
+      <Row className="g-4 mt-5 pt-3">
+        <Col lg={5}>
+          <div className="tasty-card p-4">
+            <h3 className="h6 fw-bold d-flex align-items-center gap-2 mb-1">
+              <MessageSquare size={18} className="text-brand-orange" />
               Rate & Review
             </h3>
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="text-muted-xs mb-4">
               Share your experience with {restaurant.RestaurantName}
             </p>
 
-            <form onSubmit={handleReviewSubmit} className="mt-5 space-y-4">
+            <Form onSubmit={handleReviewSubmit} className="d-flex flex-column gap-3">
               <div>
-                <label className="mb-1.5 block text-xs font-bold text-zinc-700">
-                  Your Rating
-                </label>
-                <div className="flex gap-2">
+                <label className="form-label-xs">Your Rating</label>
+                <div className="d-flex gap-1">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       type="button"
                       key={star}
                       onClick={() => setRating(star)}
-                      className="rounded-lg p-1 transition hover:scale-110"
+                      className="btn btn-link p-1"
                     >
                       <Star
-                        className={`h-6 w-6 ${
-                          star <= rating
-                            ? "fill-amber-400 text-amber-400"
-                            : "text-zinc-300"
-                        }`}
+                        size={24}
+                        fill={star <= rating ? "#fbbf24" : "none"}
+                        color={star <= rating ? "#fbbf24" : "#d4d4d8"}
                       />
                     </button>
                   ))}
@@ -268,75 +267,86 @@ export default function RestaurantDetailsPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-bold text-zinc-700">
-                  Your Review
-                </label>
-                <textarea
+                <label className="form-label-xs">Your Review</label>
+                <Form.Control
+                  as="textarea"
                   rows={3}
                   required
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="How was the food quality, packaging, and taste?"
-                  className="input-field"
+                  className="tasty-input"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submittingReview}
-                className="btn-primary w-full"
+                className="btn-tasty-primary w-100"
               >
                 {submittingReview ? "Posting..." : "Submit Review"}
               </button>
-            </form>
+            </Form>
           </div>
-        </div>
+        </Col>
 
-        <div className="space-y-4 lg:col-span-7">
-          <h3 className="text-xl font-extrabold text-zinc-900">
+        <Col lg={7}>
+          <h3 className="h5 fw-bold mb-3">
             Customer Reviews ({reviews.length})
           </h3>
-
           {reviews.length === 0 ? (
-            <div className="card-surface p-8 text-center text-sm text-zinc-500">
+            <div className="tasty-card p-4 text-center text-muted-sm">
               No reviews yet. Be the first to review!
             </div>
           ) : (
-            reviews.map((rev) => (
-              <div key={rev._id} className="card-surface p-5">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-orangeLight text-sm font-bold text-brand-orange">
-                      {rev.user?.name?.charAt(0).toUpperCase() || "U"}
+            <div className="d-flex flex-column gap-3">
+              {reviews.map((rev) => (
+                <div key={rev._id} className="tasty-card p-4">
+                  <div className="d-flex align-items-center justify-content-between">
+                    <div className="d-flex align-items-center gap-2">
+                      <div
+                        className="rounded-circle d-flex align-items-center justify-content-center fw-bold small"
+                        style={{
+                          width: "2.25rem",
+                          height: "2.25rem",
+                          backgroundColor: "var(--brand-orange-light)",
+                          color: "var(--brand-orange)",
+                        }}
+                      >
+                        {rev.user?.name?.charAt(0).toUpperCase() || "U"}
+                      </div>
+                      <div>
+                        <p className="small fw-bold mb-0">
+                          {rev.user?.name || "Customer"}
+                        </p>
+                        <p
+                          className="text-muted-xs mb-0"
+                          style={{ fontSize: "0.6875rem" }}
+                        >
+                          {new Date(rev.createdAt).toLocaleDateString()}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-sm font-bold text-zinc-900">
-                        {rev.user?.name || "Customer"}
+                    <span className="tasty-pill tasty-pill-amber">
+                      <Star size={12} fill="#fbbf24" color="#fbbf24" />
+                      {rev.rating}
+                    </span>
+                  </div>
+                  <p className="small text-secondary mt-3 mb-0">{rev.comment}</p>
+                  {rev.reply && (
+                    <div className="mt-3 rounded-3 border bg-light p-3 small">
+                      <p className="fw-bold text-brand-orange mb-1">
+                        Restaurant Reply:
                       </p>
-                      <p className="text-[11px] text-zinc-400">
-                        {new Date(rev.createdAt).toLocaleDateString()}
-                      </p>
+                      <p className="text-secondary mb-0">{rev.reply}</p>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700">
-                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                    {rev.rating}
-                  </div>
+                  )}
                 </div>
-                <p className="mt-3 text-sm text-zinc-700">{rev.comment}</p>
-                {rev.reply && (
-                  <div className="mt-3 rounded-xl border border-zinc-100 bg-slate-50 p-3 text-xs">
-                    <p className="font-bold text-brand-orange">
-                      Restaurant Reply:
-                    </p>
-                    <p className="mt-0.5 text-zinc-600">{rev.reply}</p>
-                  </div>
-                )}
-              </div>
-            ))
+              ))}
+            </div>
           )}
-        </div>
-      </div>
+        </Col>
+      </Row>
     </div>
   );
 }

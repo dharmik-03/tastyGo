@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { Row, Col, Form } from "react-bootstrap";
 import {
   User,
   MapPin,
@@ -18,14 +19,12 @@ export default function ProfilePage() {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
 
-  // Profile fields
   const [name, setName] = useState(user?.name || "");
   const [MobileNumber, setMobileNumber] = useState(user?.MobileNumber || "");
   const [address, setAddress] = useState(user?.address || "");
   const [imageFile, setImageFile] = useState(null);
   const [savingProfile, setSavingProfile] = useState(false);
 
-  // Addresses
   const [addresses, setAddresses] = useState([]);
   const [newAddr, setNewAddr] = useState({
     label: "Home",
@@ -37,7 +36,6 @@ export default function ProfilePage() {
     isDefault: false,
   });
 
-  // Password change
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [changingPass, setChangingPass] = useState(false);
@@ -140,283 +138,320 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-extrabold text-zinc-900">Account Profile</h1>
-      <p className="mt-1 text-sm text-zinc-500">
+    <div className="container-tasty py-5" style={{ maxWidth: "64rem" }}>
+      <h1 className="h2 fw-bold mb-1">Account Profile</h1>
+      <p className="text-muted-sm mb-4">
         Manage your personal info, delivery addresses, and security
       </p>
 
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Profile Details */}
-        <form
-          onSubmit={handleProfileSave}
-          className="card-surface space-y-5 p-6 lg:col-span-6"
-        >
-          <div className="flex items-center gap-4">
-            <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-brand-orange text-2xl font-bold text-white">
-              {imageFile ? (
-                <img
-                  src={URL.createObjectURL(imageFile)}
-                  alt="Preview"
-                  className="h-full w-full object-cover"
-                />
-              ) : user?.image ? (
-                <img
-                  src={user.image}
-                  alt={user.name}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                user?.name?.charAt(0).toUpperCase()
-              )}
-            </div>
-            <div>
-              <h2 className="flex items-center gap-2 text-lg font-bold text-zinc-900">
-                <User className="h-4 w-4 text-brand-orange" />
-                Personal Details
-              </h2>
-              <label className="mt-1 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-brand-orange hover:underline">
-                <Camera className="h-3.5 w-3.5" /> Change Profile Photo
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => setImageFile(e.target.files?.[0] || null)}
-                />
-              </label>
-            </div>
-          </div>
-
-          <div>
-            <label className="mb-1 block text-xs font-bold text-zinc-700">
-              Full Name
-            </label>
-            <input
-              type="text"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Ethan Carter"
-              className="input-field"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1 block text-xs font-bold text-zinc-700">
-              Email Address
-            </label>
-            <input
-              type="email"
-              disabled
-              value={user?.email || ""}
-              className="input-field bg-slate-100 text-zinc-500"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1 block text-xs font-bold text-zinc-700">
-              Mobile Number
-            </label>
-            <input
-              type="tel"
-              required
-              value={MobileNumber}
-              onChange={(e) => setMobileNumber(e.target.value)}
-              placeholder="e.g. 9876543210"
-              className="input-field"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1 block text-xs font-bold text-zinc-700">
-              Primary Address
-            </label>
-            <textarea
-              rows={2}
-              required
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
-              placeholder="42 Oxford Street, Westminster, London"
-              className="input-field"
-            />
-          </div>
-
-          <button disabled={savingProfile} className="btn-primary w-full">
-            {savingProfile ? "Saving..." : "Save Profile"}
-          </button>
-        </form>
-
-        {/* Security & Password */}
-        <div className="space-y-6 lg:col-span-6">
-          <form
-            onSubmit={handleChangePassword}
-            className="card-surface space-y-4 p-6"
+      <Row className="g-4">
+        <Col lg={6}>
+          <Form
+            onSubmit={handleProfileSave}
+            className="tasty-card p-4 d-flex flex-column gap-3"
           >
-            <h2 className="flex items-center gap-2 text-lg font-bold text-zinc-900">
-              <Lock className="h-4 w-4 text-brand-green" />
+            <div className="d-flex align-items-center gap-3">
+              <div
+                className="rounded-circle d-flex align-items-center justify-content-center overflow-hidden fw-bold fs-4 text-white"
+                style={{
+                  width: "4rem",
+                  height: "4rem",
+                  backgroundColor: "var(--brand-orange)",
+                }}
+              >
+                {imageFile ? (
+                  <img
+                    src={URL.createObjectURL(imageFile)}
+                    alt="Preview"
+                    className="w-100 h-100 object-fit-cover"
+                  />
+                ) : user?.image ? (
+                  <img
+                    src={user.image}
+                    alt={user.name}
+                    className="w-100 h-100 object-fit-cover"
+                  />
+                ) : (
+                  user?.name?.charAt(0).toUpperCase()
+                )}
+              </div>
+              <div>
+                <h2 className="h5 fw-bold d-flex align-items-center gap-2 mb-1">
+                  <User size={16} className="text-brand-orange" />
+                  Personal Details
+                </h2>
+                <label
+                  className="d-inline-flex align-items-center gap-1 small fw-semibold text-brand-orange"
+                  style={{ cursor: "pointer" }}
+                >
+                  <Camera size={14} /> Change Profile Photo
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="d-none"
+                    onChange={(e) => setImageFile(e.target.files?.[0] || null)}
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label className="form-label-xs">Full Name</label>
+              <Form.Control
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Ethan Carter"
+                className="tasty-input"
+              />
+            </div>
+
+            <div>
+              <label className="form-label-xs">Email Address</label>
+              <Form.Control
+                type="email"
+                disabled
+                value={user?.email || ""}
+                className="tasty-input bg-light text-secondary"
+              />
+            </div>
+
+            <div>
+              <label className="form-label-xs">Mobile Number</label>
+              <Form.Control
+                type="tel"
+                required
+                value={MobileNumber}
+                onChange={(e) => setMobileNumber(e.target.value)}
+                placeholder="e.g. 9876543210"
+                className="tasty-input"
+              />
+            </div>
+
+            <div>
+              <label className="form-label-xs">Primary Address</label>
+              <Form.Control
+                as="textarea"
+                rows={2}
+                required
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                placeholder="42 Oxford Street, Westminster, London"
+                className="tasty-input"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={savingProfile}
+              className="btn-tasty-primary w-100"
+            >
+              {savingProfile ? "Saving..." : "Save Profile"}
+            </button>
+          </Form>
+        </Col>
+
+        <Col lg={6} className="d-flex flex-column gap-4">
+          <Form
+            onSubmit={handleChangePassword}
+            className="tasty-card p-4 d-flex flex-column gap-3"
+          >
+            <h2 className="h5 fw-bold d-flex align-items-center gap-2 mb-0">
+              <Lock size={16} className="text-brand-green" />
               Change Password
             </h2>
             <div>
-              <label className="mb-1 block text-xs font-bold text-zinc-700">
-                Current Password
-              </label>
-              <input
+              <label className="form-label-xs">Current Password</label>
+              <Form.Control
                 type="password"
                 required
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Enter current password"
-                className="input-field"
+                className="tasty-input"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-bold text-zinc-700">
-                New Password
-              </label>
-              <input
+              <label className="form-label-xs">New Password</label>
+              <Form.Control
                 type="password"
                 required
                 minLength={6}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Min 6 characters"
-                className="input-field"
+                className="tasty-input"
               />
             </div>
-            <button disabled={changingPass} className="btn-primary w-full">
+            <button
+              type="submit"
+              disabled={changingPass}
+              className="btn-tasty-primary w-100"
+            >
               {changingPass ? "Updating..." : "Update Password"}
             </button>
-          </form>
+          </Form>
 
-          <div className="card-surface flex items-center justify-between p-6">
+          <div className="tasty-card p-4 d-flex align-items-center justify-content-between gap-3">
             <div>
-              <h3 className="text-sm font-bold text-zinc-900">
-                Active Sessions
-              </h3>
-              <p className="text-xs text-zinc-500">
+              <h3 className="small fw-bold mb-1">Active Sessions</h3>
+              <p className="text-muted-xs mb-0">
                 Sign out from all browsers and devices
               </p>
             </div>
             <button
+              type="button"
               onClick={handleLogoutAll}
-              className="btn-secondary border-red-200 text-xs text-red-600 hover:bg-red-50"
+              className="btn-tasty-secondary border-danger-subtle text-danger flex-shrink-0"
+              style={{ fontSize: "0.75rem", padding: "0.5rem 1rem" }}
             >
-              <LogOut className="h-3.5 w-3.5" /> Logout All
+              <LogOut size={14} /> Logout All
             </button>
           </div>
-        </div>
-      </div>
+        </Col>
+      </Row>
 
-      {/* Saved Addresses */}
-      <div className="card-surface mt-8 p-6">
-        <h2 className="flex items-center gap-2 text-lg font-bold text-zinc-900">
-          <MapPin className="h-5 w-5 text-brand-orange" />
+      <div className="tasty-card p-4 mt-4">
+        <h2 className="h5 fw-bold d-flex align-items-center gap-2 mb-3">
+          <MapPin size={20} className="text-brand-orange" />
           Saved Delivery Addresses
         </h2>
 
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Row className="g-3">
           {addresses.map((addr) => (
-            <div
-              key={addr._id}
-              className={`rounded-2xl border p-4 ${
-                addr.isDefault
-                  ? "border-brand-orange bg-brand-orangeLight/30"
-                  : "border-zinc-200"
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="rounded-full bg-zinc-900 px-2.5 py-0.5 text-[11px] font-bold text-white">
-                  {addr.label}
-                </span>
-                <div className="flex items-center gap-2">
-                  {!addr.isDefault ? (
-                    <button
-                      onClick={() => handleSetDefaultAddress(addr._id)}
-                      className="text-xs font-semibold text-brand-orange hover:underline"
-                    >
-                      Set Default
-                    </button>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-brand-green">
-                      <Check className="h-3.5 w-3.5" /> Default
-                    </span>
-                  )}
-                  <button
-                    onClick={() => handleDeleteAddress(addr._id)}
-                    className="rounded-lg p-1 text-zinc-400 hover:bg-red-50 hover:text-red-500"
+            <Col sm={6} key={addr._id}>
+              <div
+                className={`select-option-card ${addr.isDefault ? "active" : ""}`}
+                style={{ cursor: "default" }}
+              >
+                <div className="d-flex align-items-center justify-content-between">
+                  <span
+                    className="tasty-pill bg-dark text-white"
+                    style={{ fontSize: "0.6875rem" }}
                   >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
+                    {addr.label}
+                  </span>
+                  <div className="d-flex align-items-center gap-2">
+                    {!addr.isDefault ? (
+                      <button
+                        type="button"
+                        onClick={() => handleSetDefaultAddress(addr._id)}
+                        className="btn btn-link p-0 text-decoration-none text-brand-orange fw-semibold"
+                        style={{ fontSize: "0.75rem" }}
+                      >
+                        Set Default
+                      </button>
+                    ) : (
+                      <span
+                        className="d-inline-flex align-items-center gap-1 fw-bold text-brand-green"
+                        style={{ fontSize: "0.75rem" }}
+                      >
+                        <Check size={14} /> Default
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteAddress(addr._id)}
+                      className="icon-action-btn danger"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
                 </div>
+                <p className="small fw-medium mt-2 mb-1">{addr.street}</p>
+                <p className="text-muted-xs mb-0">
+                  {[addr.city, addr.state, addr.pincode].filter(Boolean).join(", ")}
+                </p>
               </div>
-              <p className="mt-2 text-sm font-medium text-zinc-800">
-                {addr.street}
-              </p>
-              <p className="text-xs text-zinc-500">
-                {[addr.city, addr.state, addr.pincode].filter(Boolean).join(", ")}
-              </p>
-            </div>
+            </Col>
           ))}
-        </div>
+        </Row>
 
-        <form
-          onSubmit={handleAddAddress}
-          className="mt-6 grid grid-cols-1 gap-3 border-t border-zinc-100 pt-6 sm:grid-cols-3"
-        >
-          <select
-            value={newAddr.label}
-            onChange={(e) => setNewAddr({ ...newAddr, label: e.target.value })}
-            className="input-field"
-          >
-            <option value="Home">Home</option>
-            <option value="Office">Office</option>
-            <option value="Other">Other</option>
-          </select>
-          <input
-            type="text"
-            required
-            placeholder="18 Regent Street, Suite 5 *"
-            value={newAddr.street}
-            onChange={(e) => setNewAddr({ ...newAddr, street: e.target.value })}
-            className="input-field sm:col-span-2"
-          />
-          <input
-            type="text"
-            placeholder="London"
-            value={newAddr.city}
-            onChange={(e) => setNewAddr({ ...newAddr, city: e.target.value })}
-            className="input-field"
-          />
-          <input
-            type="text"
-            placeholder="Greater London"
-            value={newAddr.state}
-            onChange={(e) => setNewAddr({ ...newAddr, state: e.target.value })}
-            className="input-field"
-          />
-          <input
-            type="text"
-            placeholder="SW1A 1AA"
-            value={newAddr.pincode}
-            onChange={(e) => setNewAddr({ ...newAddr, pincode: e.target.value })}
-            className="input-field"
-          />
-          <div className="sm:col-span-3 flex items-center justify-between">
-            <label className="flex items-center gap-2 text-xs font-semibold text-zinc-700">
-              <input
+        <Form onSubmit={handleAddAddress} className="mt-4 pt-4 border-top">
+          <Row className="g-3">
+            <Col sm={4}>
+              <Form.Select
+                value={newAddr.label}
+                onChange={(e) =>
+                  setNewAddr({ ...newAddr, label: e.target.value })
+                }
+                className="tasty-input"
+              >
+                <option value="Home">Home</option>
+                <option value="Office">Office</option>
+                <option value="Other">Other</option>
+              </Form.Select>
+            </Col>
+            <Col sm={8}>
+              <Form.Control
+                type="text"
+                required
+                placeholder="18 Regent Street, Suite 5 *"
+                value={newAddr.street}
+                onChange={(e) =>
+                  setNewAddr({ ...newAddr, street: e.target.value })
+                }
+                className="tasty-input"
+              />
+            </Col>
+            <Col sm={4}>
+              <Form.Control
+                type="text"
+                placeholder="London"
+                value={newAddr.city}
+                onChange={(e) =>
+                  setNewAddr({ ...newAddr, city: e.target.value })
+                }
+                className="tasty-input"
+              />
+            </Col>
+            <Col sm={4}>
+              <Form.Control
+                type="text"
+                placeholder="Greater London"
+                value={newAddr.state}
+                onChange={(e) =>
+                  setNewAddr({ ...newAddr, state: e.target.value })
+                }
+                className="tasty-input"
+              />
+            </Col>
+            <Col sm={4}>
+              <Form.Control
+                type="text"
+                placeholder="SW1A 1AA"
+                value={newAddr.pincode}
+                onChange={(e) =>
+                  setNewAddr({ ...newAddr, pincode: e.target.value })
+                }
+                className="tasty-input"
+              />
+            </Col>
+            <Col
+              xs={12}
+              className="d-flex flex-wrap align-items-center justify-content-between gap-2"
+            >
+              <Form.Check
                 type="checkbox"
+                id="default-addr-check"
+                label="Set as default delivery address"
                 checked={newAddr.isDefault}
                 onChange={(e) =>
                   setNewAddr({ ...newAddr, isDefault: e.target.checked })
                 }
+                className="small fw-semibold text-secondary"
               />
-              Set as default delivery address
-            </label>
-            <button type="submit" className="btn-primary text-xs">
-              <Plus className="h-4 w-4" /> Add Address
-            </button>
-          </div>
-        </form>
+              <button
+                type="submit"
+                className="btn-tasty-primary"
+                style={{ fontSize: "0.75rem", padding: "0.5rem 1rem" }}
+              >
+                <Plus size={16} /> Add Address
+              </button>
+            </Col>
+          </Row>
+        </Form>
       </div>
     </div>
   );

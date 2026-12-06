@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { Row, Col, Form } from "react-bootstrap";
 import {
   Search,
   Sparkles,
@@ -80,7 +81,9 @@ export default function HomePage() {
 
   const handleToggleWishlist = async (foodId) => {
     if (!isAuthenticated) {
-      dispatch(showToast({ message: "Please sign in to save favorites", type: "info" }));
+      dispatch(
+        showToast({ message: "Please sign in to save favorites", type: "info" })
+      );
       navigate("/login");
       return;
     }
@@ -99,108 +102,126 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-white to-emerald-50/70">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white px-3.5 py-1.5 text-xs font-bold text-brand-orange shadow-xs">
-              <Sparkles className="h-3.5 w-3.5" />
-              Hot, Fresh & Delivered Under 30 Mins
-            </div>
-
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
-              Craving Something{" "}
-              <span className="text-brand-orange">Delicious</span> Today?
-            </h1>
-
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg">
-              Explore authentic local restaurants, freshly cooked thalis,
-              wood-fired pizzas, and street-food favorites — delivered right to
-              your doorstep.
-            </p>
-
-            {/* Search bar */}
-            <form
-              onSubmit={handleHeroSearch}
-              className="mt-8 flex max-w-xl flex-col gap-2 rounded-2xl border border-zinc-200 bg-white p-2 shadow-card sm:flex-row sm:items-center"
-            >
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400" />
-                <input
-                  type="text"
-                  value={heroSearch}
-                  onChange={(e) => setHeroSearch(e.target.value)}
-                  placeholder="Search burgers, pasta, pizza, grill..."
-                  className="w-full rounded-xl py-2.5 pl-11 pr-3 text-sm outline-none"
-                />
+      <section className="hero-section">
+        <div className="container-tasty">
+          <Row className="align-items-center g-5">
+            <Col lg={7}>
+              <div className="hero-badge">
+                <Sparkles size={14} />
+                Hot, Fresh & Delivered Under 30 Mins
               </div>
-              <button type="submit" className="btn-primary py-3 sm:px-7">
-                Find Food
-              </button>
-            </form>
 
-            {/* Trust badges */}
-            <div className="mt-8 flex flex-wrap items-center gap-6 text-xs font-semibold text-zinc-600">
-              <span className="flex items-center gap-2">
-                <Clock className="h-4 w-4 text-brand-orange" />
-                25-Min Avg Delivery
-              </span>
-              <span className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-brand-green" />
-                100% Hygienic Kitchens
-              </span>
-              <span className="flex items-center gap-2">
-                <Tag className="h-4 w-4 text-brand-orange" />
-                Exclusive Daily Coupons
-              </span>
-            </div>
-          </div>
+              <h1 className="hero-title">
+                Craving Something{" "}
+                <span className="text-brand-orange">Delicious</span> Today?
+              </h1>
 
-          {/* Hero Visual Grid */}
-          <div className="relative lg:col-span-5">
-            <div className="grid grid-cols-2 gap-4">
-              <img
-                src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80"
-                alt="Fresh pizza"
-                className="h-52 w-full rounded-3xl object-cover shadow-lg sm:h-64"
-              />
-              <img
-                src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80"
-                alt="Authentic Indian thali"
-                className="mt-8 h-52 w-full rounded-3xl object-cover shadow-lg sm:h-64"
-              />
-            </div>
-
-            <div className="absolute -bottom-3 left-4 rounded-2xl border border-zinc-100 bg-white px-4 py-3 shadow-xl">
-              <p className="text-xs font-medium text-zinc-500">Customer Rating</p>
-              <p className="text-lg font-extrabold text-zinc-900">
-                4.8 ★ <span className="text-xs font-semibold text-brand-green">Verified</span>
+              <p
+                className="mt-3 text-secondary lh-base fs-6"
+                style={{ maxWidth: "36rem" }}
+              >
+                Explore authentic local restaurants, freshly cooked thalis,
+                wood-fired pizzas, and street-food favorites — delivered right
+                to your doorstep.
               </p>
-            </div>
-          </div>
+
+              <Form onSubmit={handleHeroSearch} className="hero-search-box">
+                <div className="input-icon-wrap flex-grow-1">
+                  <Search size={18} className="input-icon-left" />
+                  <input
+                    type="text"
+                    value={heroSearch}
+                    onChange={(e) => setHeroSearch(e.target.value)}
+                    placeholder="Search burgers, pasta, pizza, grill..."
+                    className="hero-search-input"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="btn-tasty-primary py-2 px-4"
+                  style={{ height: "2.75rem" }}
+                >
+                  Find Food
+                </button>
+              </Form>
+
+              <div className="d-flex flex-wrap align-items-center gap-4 mt-4 text-muted-xs fw-semibold">
+                <span className="d-flex align-items-center gap-2">
+                  <Clock size={16} className="text-brand-orange" />
+                  25-Min Avg Delivery
+                </span>
+                <span className="d-flex align-items-center gap-2">
+                  <ShieldCheck size={16} className="text-brand-green" />
+                  100% Hygienic Kitchens
+                </span>
+                <span className="d-flex align-items-center gap-2">
+                  <Tag size={16} className="text-brand-orange" />
+                  Exclusive Daily Coupons
+                </span>
+              </div>
+            </Col>
+
+            <Col lg={5}>
+              <div className="position-relative">
+                <Row className="g-3">
+                  <Col xs={6}>
+                    <img
+                      src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80"
+                      alt="Fresh pizza"
+                      className="hero-collage-img"
+                    />
+                  </Col>
+                  <Col xs={6}>
+                    <img
+                      src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80"
+                      alt="Authentic Indian thali"
+                      className="hero-collage-img mt-4"
+                    />
+                  </Col>
+                </Row>
+
+                <div className="hero-rating-float">
+                  <p className="text-muted-xs fw-medium mb-0">
+                    Customer Rating
+                  </p>
+                  <p className="fs-5 fw-bold mb-0">
+                    4.8 ★{" "}
+                    <span className="small fw-semibold text-brand-green">
+                      Verified
+                    </span>
+                  </p>
+                </div>
+              </div>
+            </Col>
+          </Row>
         </div>
       </section>
 
-      {/* Active Coupons Strip */}
       {coupons.length > 0 && (
-        <section className="mx-auto mt-8 max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-emerald-200 bg-brand-greenLight/70 px-5 py-3.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-green px-3 py-1 text-xs font-bold text-white">
-              <Tag className="h-3.5 w-3.5" />
+        <section className="container-tasty mt-4">
+          <div className="coupons-strip">
+            <span
+              className="tasty-pill text-white"
+              style={{ backgroundColor: "var(--brand-green)" }}
+            >
+              <Tag size={14} />
               Live Offers
             </span>
-            <div className="flex flex-wrap gap-3 text-xs font-semibold text-zinc-800 sm:text-sm">
+            <div className="d-flex flex-wrap gap-2">
               {coupons.map((c) => (
                 <button
+                  type="button"
                   key={c._id}
                   onClick={() => {
                     navigator.clipboard?.writeText(c.code);
                     dispatch(showToast(`Coupon ${c.code} copied!`));
                   }}
-                  className="rounded-xl border border-emerald-300 bg-white px-3 py-1 transition hover:border-brand-green"
+                  className="coupon-chip-btn"
                 >
-                  Use <span className="font-extrabold text-brand-green">{c.code}</span>{" "}
-                  — {c.description || `${c.discountValue}${c.discountType === "percentage" ? "%" : "₹"} off`}
+                  Use{" "}
+                  <span className="fw-bold text-brand-green">{c.code}</span> —{" "}
+                  {c.description ||
+                    `${c.discountValue}${c.discountType === "percentage" ? "%" : "₹"} off`}
                 </button>
               ))}
             </div>
@@ -208,46 +229,43 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* Food Categories */}
-      <section className="mx-auto mt-14 max-w-7xl px-4 sm:px-6">
-        <div className="flex items-center justify-between">
+      <section className="container-tasty mt-5 pt-2">
+        <div className="d-flex align-items-center justify-content-between">
           <div>
-            <h2 className="text-2xl font-extrabold text-zinc-900">
-              Explore by Category
-            </h2>
-            <p className="mt-1 text-sm text-zinc-500">
+            <h2 className="h4 fw-bold mb-1">Explore by Category</h2>
+            <p className="text-muted-sm mb-0">
               Pick a cuisine to jump straight to your favorite flavors
             </p>
           </div>
           <Link
             to="/foods"
-            className="flex items-center gap-1 text-sm font-bold text-brand-orange hover:underline"
+            className="d-flex align-items-center gap-1 small fw-bold text-brand-orange"
           >
-            All Dishes <ArrowRight className="h-4 w-4" />
+            All Dishes <ArrowRight size={16} />
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
+        <div className="categories-grid mt-4">
           {categories.map((cat) => (
             <Link
               key={cat._id}
               to={`/foods?category=${cat._id}`}
-              className="group flex flex-col items-center rounded-2xl border border-zinc-100 bg-white p-3.5 text-center shadow-card transition hover:-translate-y-1 hover:border-brand-orange/40"
+              className="category-card"
             >
-              <div className="h-16 w-16 overflow-hidden rounded-full bg-orange-50 ring-2 ring-orange-100 transition group-hover:ring-brand-orange">
+              <div className="category-avatar">
                 <img
                   src={
                     cat.image ||
                     "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300"
                   }
                   alt={cat.name}
-                  className="h-full w-full object-cover"
+                  className="w-100 h-100 object-fit-cover"
                 />
               </div>
-              <span className="mt-3 text-xs font-bold capitalize text-zinc-800 group-hover:text-brand-orange">
+              <span className="mt-3 text-muted-xs fw-bold text-capitalize text-dark">
                 {cat.name}
               </span>
-              <span className="text-[11px] text-zinc-400">
+              <span style={{ fontSize: "0.6875rem", color: "var(--text-subtle)" }}>
                 {cat.foodCount || 0} items
               </span>
             </Link>
@@ -255,116 +273,119 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Top Restaurants */}
-      <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
-        <div className="flex items-center justify-between">
+      <section className="container-tasty mt-5 pt-3">
+        <div className="d-flex align-items-center justify-content-between">
           <div>
-            <h2 className="text-2xl font-extrabold text-zinc-900">
-              Top Rated Restaurants
-            </h2>
-            <p className="mt-1 text-sm text-zinc-500">
+            <h2 className="h4 fw-bold mb-1">Top Rated Restaurants</h2>
+            <p className="text-muted-sm mb-0">
               Handpicked kitchens loved by foodies near you
             </p>
           </div>
           <Link
             to="/restaurants"
-            className="flex items-center gap-1 text-sm font-bold text-brand-orange hover:underline"
+            className="d-flex align-items-center gap-1 small fw-bold text-brand-orange"
           >
-            View All <ArrowRight className="h-4 w-4" />
+            View All <ArrowRight size={16} />
           </Link>
         </div>
 
-        <div className="mt-6">
+        <div className="mt-4">
           {loading ? (
             <CardSkeletonGrid count={4} />
           ) : restaurants.length === 0 ? (
-            <p className="rounded-2xl bg-white p-8 text-center text-sm text-zinc-500">
+            <div className="tasty-card p-5 text-center text-muted-sm">
               No restaurants available yet.
-            </p>
-          ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {restaurants.slice(0, 4).map((rest) => (
-                <RestaurantCard key={rest._id} restaurant={rest} />
-              ))}
             </div>
+          ) : (
+            <Row className="g-4">
+              {restaurants.slice(0, 4).map((rest) => (
+                <Col key={rest._id} xs={12} sm={6} lg={3}>
+                  <RestaurantCard restaurant={rest} />
+                </Col>
+              ))}
+            </Row>
           )}
         </div>
       </section>
 
-      {/* Popular Dishes */}
-      <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      <section className="container-tasty mt-5 pt-3">
+        <div className="d-flex flex-wrap align-items-center justify-content-between gap-3">
           <div>
-            <div className="flex items-center gap-2">
-              <Flame className="h-6 w-6 text-brand-orange" />
-              <h2 className="text-2xl font-extrabold text-zinc-900">
-                Popular Dishes Right Now
-              </h2>
+            <div className="d-flex align-items-center gap-2">
+              <Flame size={24} className="text-brand-orange" />
+              <h2 className="h4 fw-bold mb-0">Popular Dishes Right Now</h2>
             </div>
-            <p className="mt-1 text-sm text-zinc-500">
+            <p className="text-muted-sm mb-0 mt-1">
               Order bestsellers freshly prepared by top chefs
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="d-flex align-items-center gap-3">
             <button
+              type="button"
               onClick={() => setVegOnly(!vegOnly)}
-              className={`flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
-                vegOnly
-                  ? "border-brand-green bg-brand-greenLight text-brand-green"
-                  : "border-zinc-200 bg-white text-zinc-600"
-              }`}
+              className="btn-tasty-secondary"
+              style={{
+                padding: "0.45rem 0.9rem",
+                fontSize: "0.75rem",
+                borderColor: vegOnly ? "var(--brand-green)" : undefined,
+                backgroundColor: vegOnly ? "var(--brand-green-light)" : undefined,
+                color: vegOnly ? "var(--brand-green)" : undefined,
+              }}
             >
-              <span className="h-2.5 w-2.5 rounded-full bg-brand-green" />
+              <span className="veg-dot veg" />
               Pure Veg Only
             </button>
             <Link
               to="/foods"
-              className="flex items-center gap-1 text-sm font-bold text-brand-orange hover:underline"
+              className="d-flex align-items-center gap-1 small fw-bold text-brand-orange"
             >
-              Full Menu <ArrowRight className="h-4 w-4" />
+              Full Menu <ArrowRight size={16} />
             </Link>
           </div>
         </div>
 
-        <div className="mt-6">
+        <div className="mt-4">
           {loading ? (
             <CardSkeletonGrid count={8} />
           ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <Row className="g-4">
               {displayedFoods.map((item) => (
-                <FoodCard
-                  key={item._id}
-                  food={item}
-                  isWishlisted={wishlistIds.includes(item._id)}
-                  onToggleWishlist={handleToggleWishlist}
-                />
+                <Col key={item._id} xs={12} sm={6} lg={3}>
+                  <FoodCard
+                    food={item}
+                    isWishlisted={wishlistIds.includes(item._id)}
+                    onToggleWishlist={handleToggleWishlist}
+                  />
+                </Col>
               ))}
-            </div>
+            </Row>
           )}
         </div>
       </section>
 
-      {/* Partner Banner */}
-      <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-zinc-900 via-zinc-900 to-orange-950 p-8 text-white shadow-xl sm:p-12">
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <div className="max-w-xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-orange/20 px-3 py-1 text-xs font-bold text-brand-orange">
-                <Store className="h-3.5 w-3.5" />
+      <section className="container-tasty mt-5 pt-4">
+        <div className="partner-cta-banner">
+          <div className="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-4">
+            <div style={{ maxWidth: "36rem" }}>
+              <span
+                className="tasty-pill text-brand-orange"
+                style={{ backgroundColor: "rgba(255, 90, 31, 0.2)" }}
+              >
+                <Store size={14} />
                 For Restaurant Owners
               </span>
-              <h2 className="mt-3 text-2xl font-extrabold sm:text-3xl">
+              <h2 className="h3 fw-bold mt-3 mb-2 text-white">
                 Grow Your Kitchen With TastyGo
               </h2>
-              <p className="mt-2 text-sm text-zinc-300">
+              <p className="small mb-0" style={{ color: "#d4d4d8" }}>
                 List your restaurant, manage your digital menu, accept orders in
                 real time, and track earnings from one powerful Partner Studio.
               </p>
             </div>
-            <Link to="/become-partner" className="btn-primary px-6 py-3.5 text-sm">
+            <Link to="/become-partner" className="btn-tasty-primary px-4 py-3">
               Register Your Restaurant
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight size={16} />
             </Link>
           </div>
         </div>

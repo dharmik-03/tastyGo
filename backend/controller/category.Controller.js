@@ -41,7 +41,6 @@ const getAll = async function (req, res, next) {
   try {
     const categories = await category.find().sort({ name: 1 }).lean();
 
-    // Attach food count per category
     const counts = await Food.aggregate([
       { $group: { _id: "$category", count: { $sum: 1 } } },
     ]);

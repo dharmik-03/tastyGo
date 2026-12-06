@@ -1,11 +1,11 @@
 import Order from "../model/order.Model.js";
 import food from "../model/FoodModel.js";
 import restaurantModel from "../model/restaurant.model.js";
-import Coupon from "../model/coupon.model.js";
 import Payment from "../model/payment.model.js";
 import Notification from "../model/notification.model.js";
 import Setting from "../model/setting.model.js";
 import httpError from "../middlewares/httpError.js";
+import { validateAndCalculateCoupon } from "../utils/helpers.js";
 
 const placeOrder = async function (req, res, next) {
   try {
@@ -63,7 +63,6 @@ const placeOrder = async function (req, res, next) {
       });
     }
 
-    // Platform fee/tax settings
     const settings = await Setting.findOne({ key: "global" });
     const baseDeliveryFee =
       restDoc.deliveryFee !== undefined
@@ -74,45 +73,14 @@ const placeOrder = async function (req, res, next) {
     const taxRate = settings?.taxPercentage ?? 5;
     const taxAmount = Math.round((subtotal * taxRate) / 100);
 
-    // Validate coupon if supplied
     let discountAmount = 0;
     let appliedCoupon = null;
     if (couponCode && couponCode.trim()) {
-      const coupon = await Coupon.findOne({
-        code: couponCode.trim().toUpperCase(),
-        isActive: true,
-      });
-
-      if (!coupon) {
-        return next(new httpError("Invalid coupon code", 400));
-      }
-      if (new Date(coupon.expiresAt) < new Date()) {
-        return next(new httpError("This coupon has expired", 400));
-      }
-      if (coupon.usageLimit && coupon.usedCount >= coupon.usageLimit) {
-        return next(new httpError("Coupon usage limit reached", 400));
-      }
-      if (subtotal < coupon.minOrderAmount) {
-        return next(
-          new httpError(
-            `Minimum order of ₹${coupon.minOrderAmount} required for this coupon`,
-            400
-          )
-        );
-      }
-
-      if (coupon.discountType === "percentage") {
-        discountAmount = Math.round((subtotal * coupon.discountValue) / 100);
-        if (coupon.maxDiscount) {
-          discountAmount = Math.min(discountAmount, coupon.maxDiscount);
-        }
-      } else {
-        discountAmount = Math.min(subtotal, coupon.discountValue);
-      }
-
-      appliedCoupon = coupon.code;
-      coupon.usedCount += 1;
-      await coupon.save();
+      const result = await validateAndCalculateCoupon(couponCode, subtotal);
+      discountAmount = result.discountAmount;
+      appliedCoupon = result.coupon.code;
+      result.coupon.usedCount += 1;
+      await result.coupon.save();
     }
 
     const totalAmount = Math.max(0, subtotal + deliveryFee + taxAmount - discountAmount);
@@ -152,7 +120,6 @@ const placeOrder = async function (req, res, next) {
       paidAt: isInstantPaid ? new Date() : null,
     });
 
-    // Notify customer & restaurant owner
     await Promise.all([
       Notification.create({
         user: userID,
@@ -184,7 +151,7 @@ const placeOrder = async function (req, res, next) {
       order: orderPopulate,
     });
   } catch (error) {
-    return next(new httpError(error.message, 500));
+    return next(new httpError(error.message, error.statusCode || 500));
   }
 };
 

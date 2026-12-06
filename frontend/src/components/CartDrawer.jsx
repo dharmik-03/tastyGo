@@ -1,6 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { X, ShoppingBag, Plus, Minus, Trash2, ArrowRight } from "lucide-react";
+import { Offcanvas } from "react-bootstrap";
+import { ShoppingBag, Plus, Minus, Trash2, ArrowRight } from "lucide-react";
 import {
   setCartDrawer,
   updateQuantity,
@@ -13,8 +14,6 @@ export default function CartDrawer() {
   const navigate = useNavigate();
   const { items, restaurant, isDrawerOpen } = useSelector((state) => state.cart);
 
-  if (!isDrawerOpen) return null;
-
   const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
 
   const handleCheckout = () => {
@@ -23,79 +22,91 @@ export default function CartDrawer() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs">
-      <div
-        className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between border-b border-zinc-100 px-6 py-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-orangeLight text-brand-orange">
-              <ShoppingBag className="h-5 w-5" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-zinc-900">Your Cart</h2>
-              {restaurant && (
-                <p className="text-xs text-zinc-500">{restaurant.RestaurantName}</p>
-              )}
-            </div>
-          </div>
-          <button
-            onClick={() => dispatch(setCartDrawer(false))}
-            className="rounded-xl p-2 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
+    <Offcanvas
+      show={isDrawerOpen}
+      onHide={() => dispatch(setCartDrawer(false))}
+      placement="end"
+      style={{ maxWidth: "28rem", width: "100%" }}
+    >
+      <Offcanvas.Header closeButton className="border-bottom px-4 py-3">
+        <div className="d-flex align-items-center gap-2">
+          <div
+            className="d-flex align-items-center justify-content-center rounded-3"
+            style={{
+              width: "2.25rem",
+              height: "2.25rem",
+              backgroundColor: "var(--brand-orange-light)",
+              color: "var(--brand-orange)",
+            }}
           >
-            <X className="h-5 w-5" />
-          </button>
+            <ShoppingBag size={20} />
+          </div>
+          <div>
+            <Offcanvas.Title className="fs-6 fw-bold mb-0">
+              Your Cart
+            </Offcanvas.Title>
+            {restaurant && (
+              <p className="text-muted-xs mb-0">{restaurant.RestaurantName}</p>
+            )}
+          </div>
         </div>
+      </Offcanvas.Header>
 
-        <div className="flex-1 overflow-y-auto p-6">
+      <Offcanvas.Body className="d-flex flex-column p-0">
+        <div className="flex-grow-1 overflow-auto p-4">
           {items.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center text-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-orangeLight text-brand-orange">
-                <ShoppingBag className="h-9 w-9" />
+            <div className="h-100 d-flex flex-column align-items-center justify-content-center text-center py-5">
+              <div
+                className="d-flex align-items-center justify-content-center rounded-circle"
+                style={{
+                  width: "5rem",
+                  height: "5rem",
+                  backgroundColor: "var(--brand-orange-light)",
+                  color: "var(--brand-orange)",
+                }}
+              >
+                <ShoppingBag size={36} />
               </div>
-              <h3 className="mt-4 text-lg font-bold text-zinc-900">
-                Your cart is empty
-              </h3>
-              <p className="mt-1 max-w-xs text-sm text-zinc-500">
-                Explore delicious dishes from nearby restaurants and add them to your cart.
+              <h3 className="mt-4 fs-5 fw-bold">Your cart is empty</h3>
+              <p className="text-muted-sm mt-1" style={{ maxWidth: "18rem" }}>
+                Explore delicious dishes from nearby restaurants and add them to
+                your cart.
               </p>
               <button
+                type="button"
                 onClick={() => {
                   dispatch(setCartDrawer(false));
                   navigate("/foods");
                 }}
-                className="btn-primary mt-6"
+                className="btn-tasty-primary mt-4"
               >
                 Browse Menu
               </button>
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="d-flex flex-column gap-3">
               {items.map((item) => (
-                <div
-                  key={item.foodId}
-                  className="flex items-center gap-3 rounded-2xl border border-zinc-100 bg-slate-50/70 p-3"
-                >
+                <div key={item.foodId} className="cart-item-row">
                   <img
                     src={
                       item.image ||
                       "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200"
                     }
                     alt={item.name}
-                    className="h-16 w-16 rounded-xl object-cover"
+                    className="cart-item-thumb"
                   />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-bold text-zinc-900">
+                  <div className="flex-grow-1 min-w-0">
+                    <p className="fw-bold small text-truncate mb-0">
                       {item.name}
                     </p>
-                    <p className="mt-0.5 text-sm font-semibold text-brand-orange">
+                    <p className="small fw-semibold text-brand-orange mb-0 mt-1">
                       ₹{item.price * item.quantity}
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-1.5 py-1">
+                  <div className="qty-stepper">
                     <button
+                      type="button"
                       onClick={() =>
                         dispatch(
                           updateQuantity({
@@ -104,14 +115,18 @@ export default function CartDrawer() {
                           })
                         )
                       }
-                      className="rounded-lg p-1 text-zinc-600 hover:bg-zinc-100"
+                      className="qty-btn"
                     >
-                      <Minus className="h-3.5 w-3.5" />
+                      <Minus size={14} />
                     </button>
-                    <span className="min-w-[18px] text-center text-xs font-bold">
+                    <span
+                      className="fw-bold small text-center"
+                      style={{ minWidth: "18px" }}
+                    >
                       {item.quantity}
                     </span>
                     <button
+                      type="button"
                       onClick={() =>
                         dispatch(
                           updateQuantity({
@@ -120,17 +135,19 @@ export default function CartDrawer() {
                           })
                         )
                       }
-                      className="rounded-lg p-1 text-zinc-600 hover:bg-zinc-100"
+                      className="qty-btn"
                     >
-                      <Plus className="h-3.5 w-3.5" />
+                      <Plus size={14} />
                     </button>
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => dispatch(removeFromCart(item.foodId))}
-                    className="rounded-lg p-1.5 text-zinc-400 hover:bg-red-50 hover:text-red-500"
+                    className="icon-action-btn danger"
+                    aria-label="Remove item"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 size={16} />
                   </button>
                 </div>
               ))}
@@ -139,28 +156,31 @@ export default function CartDrawer() {
         </div>
 
         {items.length > 0 && (
-          <div className="border-t border-zinc-100 bg-white p-6">
-            <div className="mb-4 flex items-center justify-between text-sm">
-              <span className="text-zinc-500">Items Subtotal</span>
-              <span className="text-lg font-extrabold text-zinc-900">
-                ₹{subtotal}
-              </span>
+          <div className="border-top bg-white p-4">
+            <div className="d-flex align-items-center justify-content-between mb-3">
+              <span className="text-muted-sm">Items Subtotal</span>
+              <span className="fs-5 fw-bold">₹{subtotal}</span>
             </div>
-            <div className="flex gap-3">
+            <div className="d-flex gap-2">
               <button
+                type="button"
                 onClick={() => dispatch(clearCart())}
-                className="btn-secondary px-4"
+                className="btn-tasty-secondary"
               >
                 Clear
               </button>
-              <button onClick={handleCheckout} className="btn-primary flex-1">
+              <button
+                type="button"
+                onClick={handleCheckout}
+                className="btn-tasty-primary flex-grow-1"
+              >
                 Proceed to Checkout
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight size={16} />
               </button>
             </div>
           </div>
         )}
-      </div>
-    </div>
+      </Offcanvas.Body>
+    </Offcanvas>
   );
 }

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
+import { Form } from "react-bootstrap";
 import { KeyRound, Mail, ArrowLeft } from "lucide-react";
 import api, { getErrorMessage } from "../api/axios";
 import { showToast } from "../store/toastSlice";
@@ -48,23 +49,31 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-[80vh] items-center justify-center px-4 py-12">
-      <div className="card-surface w-full max-w-md p-8">
+    <div className="auth-page-wrap">
+      <div className="tasty-card w-100 p-4 p-sm-5" style={{ maxWidth: "28rem" }}>
         <Link
           to="/login"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 hover:text-brand-orange"
+          className="d-inline-flex align-items-center gap-1 text-muted-xs fw-semibold"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back to Sign In
+          <ArrowLeft size={14} /> Back to Sign In
         </Link>
 
-        <div className="mt-4 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-orangeLight text-brand-orange">
-            <KeyRound className="h-6 w-6" />
+        <div className="mt-3 text-center">
+          <div
+            className="mx-auto d-flex align-items-center justify-content-center rounded-4"
+            style={{
+              width: "3rem",
+              height: "3rem",
+              backgroundColor: "var(--brand-orange-light)",
+              color: "var(--brand-orange)",
+            }}
+          >
+            <KeyRound size={24} />
           </div>
-          <h1 className="mt-4 text-2xl font-extrabold text-zinc-900">
+          <h1 className="h4 fw-bold mt-3 mb-1">
             {step === 1 ? "Forgot Password?" : "Enter Reset Code"}
           </h1>
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="text-muted-sm mb-0">
             {step === 1
               ? "We'll send a 6-digit reset code to your email"
               : `Enter the code sent to ${email} and choose a new password`}
@@ -72,55 +81,60 @@ export default function ForgotPasswordPage() {
         </div>
 
         {step === 1 ? (
-          <form onSubmit={handleRequestOtp} className="mt-6 space-y-4">
-            <div className="relative">
-              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
-              <input
+          <Form onSubmit={handleRequestOtp} className="mt-4 d-flex flex-column gap-3">
+            <div className="input-icon-wrap">
+              <Mail size={16} className="input-icon-left" />
+              <Form.Control
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="emma.anderson@example.com"
-                className="input-field pl-10"
+                className="tasty-input has-icon-left"
               />
             </div>
-            <button disabled={loading} className="btn-primary w-full py-3">
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn-tasty-primary w-100 py-3"
+            >
               {loading ? "Sending Code..." : "Send Reset Code"}
             </button>
-          </form>
+          </Form>
         ) : (
-          <form onSubmit={handleReset} className="mt-6 space-y-4">
+          <Form onSubmit={handleReset} className="mt-4 d-flex flex-column gap-3">
             <div>
-              <label className="mb-1 block text-xs font-bold text-zinc-700">
-                6-Digit Code
-              </label>
-              <input
+              <label className="form-label-xs">6-Digit Code</label>
+              <Form.Control
                 type="text"
                 required
                 value={otp}
                 onChange={(e) => setOtp(e.target.value)}
                 placeholder="123456"
-                className="input-field text-center tracking-widest font-bold"
+                className="tasty-input text-center fw-bold"
+                style={{ letterSpacing: "0.25em" }}
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-bold text-zinc-700">
-                New Password
-              </label>
-              <input
+              <label className="form-label-xs">New Password</label>
+              <Form.Control
                 type="password"
                 required
                 minLength={6}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Min 6 characters"
-                className="input-field"
+                className="tasty-input"
               />
             </div>
-            <button disabled={loading} className="btn-primary w-full py-3">
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn-tasty-primary w-100 py-3"
+            >
               {loading ? "Resetting..." : "Reset Password"}
             </button>
-          </form>
+          </Form>
         )}
       </div>
     </div>

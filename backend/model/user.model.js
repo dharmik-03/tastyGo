@@ -146,7 +146,6 @@ UserSchema.methods.generateAuthToken = async function () {
     throw new httpError("Failed to generate token", 500);
   }
 
-  // Keep up to last 10 active tokens so array doesn't grow unbounded
   user.tokens = user.tokens.slice(-9).concat({ token });
   await user.save();
   return token;

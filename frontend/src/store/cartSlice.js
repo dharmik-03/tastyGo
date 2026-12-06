@@ -33,7 +33,6 @@ const cartSlice = createSlice({
           ? food.restaurantName
           : { _id: food.restaurantName, RestaurantName: "Restaurant" };
 
-      // If cart already has items from a different restaurant, start fresh for the new restaurant
       if (
         state.restaurant &&
         state.restaurant._id !== restObj._id &&

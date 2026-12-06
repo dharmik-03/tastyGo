@@ -266,7 +266,6 @@ const forgotPassword = async function (req, res, next) {
       return next(new httpError("No user found with this email address", 404));
     }
 
-    // Generate 6-digit OTP
     const otp = String(Math.floor(100000 + Math.random() * 900000));
     const hashedOtp = crypto.createHash("sha256").update(otp).digest("hex");
 
@@ -359,7 +358,6 @@ const deleteUser = async function (req, res, next) {
   }
 };
 
-// Address management
 const getAddresses = async function (req, res, next) {
   try {
     const user = await User.findById(req.user._id);
@@ -473,7 +471,6 @@ const deleteAddress = async function (req, res, next) {
   }
 };
 
-// Wishlist
 const getWishlist = async function (req, res, next) {
   try {
     const user = await User.findById(req.user._id).populate({

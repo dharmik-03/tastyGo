@@ -1,6 +1,6 @@
 # TastyGo — Full-Stack Food Delivery Platform
 
-TastyGo is a modern, full-stack food ordering and delivery platform built with **Node.js**, **Express.js**, **MongoDB**, **React**, **Vite**, **Tailwind CSS**, and **Redux Toolkit**. It includes a complete Customer Website, a Restaurant Partner Studio, and an Admin Control Center.
+TastyGo is a modern, full-stack food ordering and delivery platform built with **Node.js**, **Express.js**, **MongoDB**, **React**, **Vite**, **React Bootstrap**, **Custom CSS**, and **Redux Toolkit**. It includes a complete Customer Website, a Restaurant Partner Studio, and an Admin Control Center.
 
 ---
 
@@ -18,23 +18,22 @@ TastyGo/
 │   ├── utils/                # Email sender utility
 │   ├── validation/           # Joi validation schemas
 │   ├── .env.example          # Environment variables template
-│   ├── .npmrc                # legacy-peer-deps for multer-storage-cloudinary compatibility
 │   ├── package.json
 │   ├── seed.js               # Sample database seeder
 │   └── server.js             # Entry point
 │
-├── frontend/                 # React + Vite + Tailwind CSS application
+├── frontend/                 # React + Vite + React Bootstrap application
 │   ├── public/
 │   ├── src/
 │   │   ├── api/              # Axios instance with JWT interceptor
 │   │   ├── components/       # Navbar, Footer, FoodCard, RestaurantCard, CartDrawer, ProtectedRoute, ToastContainer
 │   │   ├── pages/            # Customer, Auth, Admin Dashboard, and Restaurant Partner Dashboard pages
 │   │   ├── store/            # Redux Toolkit slices (auth, cart, toast)
+│   │   ├── styles/           # Custom CSS variables, global styles, navbar, cards, pages, dashboard styles
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   ├── .env.example
 │   ├── package.json
-│   ├── tailwind.config.js
 │   ├── vercel.json           # SPA routing rewrite config for Vercel
 │   └── vite.config.js
 │

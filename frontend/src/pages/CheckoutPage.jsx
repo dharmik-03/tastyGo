@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { Row, Col, Form } from "react-bootstrap";
 import {
   MapPin,
   Tag,
@@ -27,7 +28,6 @@ export default function CheckoutPage() {
   const [notes, setNotes] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("upi");
 
-  // Coupons & settings
   const [activeCoupons, setActiveCoupons] = useState([]);
   const [couponInput, setCouponInput] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState(null);
@@ -150,277 +150,284 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-extrabold text-zinc-900">Checkout</h1>
-      <p className="mt-1 text-sm text-zinc-500">
+    <div className="container-tasty py-5" style={{ maxWidth: "72rem" }}>
+      <h1 className="h2 fw-bold mb-1">Checkout</h1>
+      <p className="text-muted-sm mb-4">
         Complete your delivery details and choose how you'd like to pay
       </p>
 
-      <form
-        onSubmit={handlePlaceOrder}
-        className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12"
-      >
-        {/* Left column */}
-        <div className="space-y-6 lg:col-span-7">
-          {/* Delivery Address */}
-          <div className="card-surface p-6">
-            <h2 className="flex items-center gap-2 text-lg font-bold text-zinc-900">
-              <MapPin className="h-5 w-5 text-brand-orange" />
-              Delivery Address
-            </h2>
+      <Form onSubmit={handlePlaceOrder}>
+        <Row className="g-4">
+          <Col lg={7} className="d-flex flex-column gap-4">
+            <div className="tasty-card p-4">
+              <h2 className="h5 fw-bold d-flex align-items-center gap-2 mb-3">
+                <MapPin size={20} className="text-brand-orange" />
+                Delivery Address
+              </h2>
 
-            {addresses.length > 0 && (
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {addresses.map((addr) => {
-                  const formatted = [
-                    addr.street,
-                    addr.city,
-                    addr.state,
-                    addr.pincode,
-                  ]
-                    .filter(Boolean)
-                    .join(", ");
-                  const isSelected = deliveryAddress === formatted;
+              {addresses.length > 0 && (
+                <Row className="g-3 mb-3">
+                  {addresses.map((addr) => {
+                    const formatted = [
+                      addr.street,
+                      addr.city,
+                      addr.state,
+                      addr.pincode,
+                    ]
+                      .filter(Boolean)
+                      .join(", ");
+                    const isSelected = deliveryAddress === formatted;
+                    return (
+                      <Col sm={6} key={addr._id}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDeliveryAddress(formatted);
+                            if (addr.phone) setPhone(addr.phone);
+                          }}
+                          className={`select-option-card ${
+                            isSelected ? "active" : ""
+                          }`}
+                        >
+                          <div className="d-flex align-items-center justify-content-between small fw-bold">
+                            <span>{addr.label}</span>
+                            {isSelected && (
+                              <Check size={16} className="text-brand-orange" />
+                            )}
+                          </div>
+                          <p className="text-muted-xs line-clamp-2-text mt-1 mb-0">
+                            {formatted}
+                          </p>
+                        </button>
+                      </Col>
+                    );
+                  })}
+                </Row>
+              )}
+
+              <div className="d-flex flex-column gap-3">
+                <div>
+                  <label className="form-label-xs">
+                    Full Delivery Address *
+                  </label>
+                  <Form.Control
+                    as="textarea"
+                    rows={2}
+                    required
+                    value={deliveryAddress}
+                    onChange={(e) => setDeliveryAddress(e.target.value)}
+                    placeholder="24 Baker Street, Apt 4B, London"
+                    className="tasty-input"
+                  />
+                </div>
+
+                <Row className="g-3">
+                  <Col sm={6}>
+                    <label className="form-label-xs">
+                      Contact Mobile Number *
+                    </label>
+                    <Form.Control
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="9876543210"
+                      className="tasty-input"
+                    />
+                  </Col>
+                  <Col sm={6}>
+                    <label className="form-label-xs">
+                      Delivery Instructions (Optional)
+                    </label>
+                    <Form.Control
+                      type="text"
+                      value={notes}
+                      onChange={(e) => setNotes(e.target.value)}
+                      placeholder="e.g. Ring bell, leave at front porch"
+                      className="tasty-input"
+                    />
+                  </Col>
+                </Row>
+              </div>
+            </div>
+
+            <div className="tasty-card p-4">
+              <h2 className="h5 fw-bold d-flex align-items-center gap-2 mb-3">
+                <CreditCard size={20} className="text-brand-green" />
+                Payment Method
+              </h2>
+
+              <Row className="g-3">
+                {[
+                  {
+                    id: "upi",
+                    label: "UPI / QR",
+                    desc: "GPay, PhonePe, Paytm",
+                    icon: Smartphone,
+                  },
+                  {
+                    id: "card",
+                    label: "Card / NetBanking",
+                    desc: "Instant Online Pay",
+                    icon: CreditCard,
+                  },
+                  {
+                    id: "cod",
+                    label: "Cash on Delivery",
+                    desc: "Pay at doorstep",
+                    icon: Banknote,
+                  },
+                ].map((m) => {
+                  const Icon = m.icon;
+                  const active = paymentMethod === m.id;
                   return (
-                    <button
-                      type="button"
-                      key={addr._id}
-                      onClick={() => {
-                        setDeliveryAddress(formatted);
-                        if (addr.phone) setPhone(addr.phone);
-                      }}
-                      className={`rounded-xl border p-3 text-left text-xs transition ${
-                        isSelected
-                          ? "border-brand-orange bg-brand-orangeLight/40"
-                          : "border-zinc-200 hover:border-zinc-300"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between font-bold text-zinc-900">
-                        <span>{addr.label}</span>
-                        {isSelected && (
-                          <Check className="h-4 w-4 text-brand-orange" />
-                        )}
-                      </div>
-                      <p className="mt-1 line-clamp-2 text-zinc-600">
-                        {formatted}
-                      </p>
-                    </button>
+                    <Col sm={4} key={m.id}>
+                      <button
+                        type="button"
+                        onClick={() => setPaymentMethod(m.id)}
+                        className={`select-option-card h-100 ${
+                          active ? "active" : ""
+                        }`}
+                      >
+                        <Icon
+                          size={20}
+                          className={
+                            active ? "text-brand-orange" : "text-secondary"
+                          }
+                        />
+                        <p className="small fw-bold mt-2 mb-0">{m.label}</p>
+                        <p
+                          className="text-muted-xs mb-0"
+                          style={{ fontSize: "0.6875rem" }}
+                        >
+                          {m.desc}
+                        </p>
+                      </button>
+                    </Col>
                   );
                 })}
-              </div>
-            )}
+              </Row>
+            </div>
+          </Col>
 
-            <div className="mt-4 space-y-4">
-              <div>
-                <label className="mb-1.5 block text-xs font-bold text-zinc-700">
-                  Full Delivery Address *
-                </label>
-                <textarea
-                  rows={2}
-                  required
-                  value={deliveryAddress}
-                  onChange={(e) => setDeliveryAddress(e.target.value)}
-                  placeholder="24 Baker Street, Apt 4B, London"
-                  className="input-field"
+          <Col lg={5} className="d-flex flex-column gap-4">
+            <div className="tasty-card p-4">
+              <h2 className="h6 fw-bold d-flex align-items-center gap-2 mb-3">
+                <Tag size={16} className="text-brand-orange" />
+                Apply Promo Coupon
+              </h2>
+              <div className="d-flex gap-2">
+                <Form.Control
+                  type="text"
+                  value={couponInput}
+                  onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                  placeholder="Enter coupon code (e.g. TASTY50)"
+                  className="tasty-input text-uppercase"
                 />
+                <button
+                  type="button"
+                  disabled={applyingCoupon}
+                  onClick={() => handleApplyCoupon()}
+                  className="btn-tasty-secondary flex-shrink-0"
+                >
+                  {applyingCoupon ? "..." : "Apply"}
+                </button>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1.5 block text-xs font-bold text-zinc-700">
-                    Contact Mobile Number *
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="9876543210"
-                    className="input-field"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1.5 block text-xs font-bold text-zinc-700">
-                    Delivery Instructions (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder="e.g. Ring bell, leave at front porch"
-                    className="input-field"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Payment Method */}
-          <div className="card-surface p-6">
-            <h2 className="flex items-center gap-2 text-lg font-bold text-zinc-900">
-              <CreditCard className="h-5 w-5 text-brand-green" />
-              Payment Method
-            </h2>
-
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {[
-                {
-                  id: "upi",
-                  label: "UPI / QR",
-                  desc: "GPay, PhonePe, Paytm",
-                  icon: Smartphone,
-                },
-                {
-                  id: "card",
-                  label: "Card / NetBanking",
-                  desc: "Instant Online Pay",
-                  icon: CreditCard,
-                },
-                {
-                  id: "cod",
-                  label: "Cash on Delivery",
-                  desc: "Pay at doorstep",
-                  icon: Banknote,
-                },
-              ].map((m) => {
-                const Icon = m.icon;
-                const active = paymentMethod === m.id;
-                return (
-                  <button
-                    type="button"
-                    key={m.id}
-                    onClick={() => setPaymentMethod(m.id)}
-                    className={`rounded-2xl border p-4 text-left transition ${
-                      active
-                        ? "border-brand-orange bg-brand-orangeLight/40"
-                        : "border-zinc-200 hover:border-zinc-300"
-                    }`}
-                  >
-                    <Icon
-                      className={`h-5 w-5 ${
-                        active ? "text-brand-orange" : "text-zinc-500"
-                      }`}
-                    />
-                    <p className="mt-2 text-sm font-bold text-zinc-900">
-                      {m.label}
-                    </p>
-                    <p className="text-[11px] text-zinc-500">{m.desc}</p>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* Right column: Coupon & Summary */}
-        <div className="space-y-6 lg:col-span-5">
-          {/* Coupons */}
-          <div className="card-surface p-6">
-            <h2 className="flex items-center gap-2 text-base font-bold text-zinc-900">
-              <Tag className="h-4 w-4 text-brand-orange" />
-              Apply Promo Coupon
-            </h2>
-            <div className="mt-3 flex gap-2">
-              <input
-                type="text"
-                value={couponInput}
-                onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                placeholder="Enter coupon code (e.g. TASTY50)"
-                className="input-field uppercase"
-              />
-              <button
-                type="button"
-                disabled={applyingCoupon}
-                onClick={() => handleApplyCoupon()}
-                className="btn-secondary shrink-0"
-              >
-                {applyingCoupon ? "..." : "Apply"}
-              </button>
-            </div>
-
-            {activeCoupons.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-2">
-                {activeCoupons.map((c) => (
-                  <button
-                    type="button"
-                    key={c._id}
-                    onClick={() => handleApplyCoupon(c.code)}
-                    className="rounded-lg border border-dashed border-brand-green bg-brand-greenLight/60 px-2.5 py-1 text-xs font-bold text-brand-green hover:bg-brand-greenLight"
-                  >
-                    {c.code}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Bill Summary */}
-          <div className="card-surface p-6">
-            <h2 className="text-lg font-bold text-zinc-900">
-              Bill Summary ({items.length} items)
-            </h2>
-            <p className="text-xs text-zinc-500">
-              From {restaurant?.RestaurantName}
-            </p>
-
-            <div className="mt-4 max-h-48 space-y-2 overflow-y-auto border-b border-zinc-100 pb-4 text-sm">
-              {items.map((item) => (
-                <div key={item.foodId} className="flex justify-between">
-                  <span className="text-zinc-600">
-                    {item.quantity} × {item.name}
-                  </span>
-                  <span className="font-semibold text-zinc-900">
-                    ₹{item.price * item.quantity}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-4 space-y-2 border-b border-zinc-100 pb-4 text-sm">
-              <div className="flex justify-between text-zinc-600">
-                <span>Item Subtotal</span>
-                <span>₹{subtotal}</span>
-              </div>
-              <div className="flex justify-between text-zinc-600">
-                <span>Delivery Fee</span>
-                <span>
-                  {deliveryFee === 0 ? (
-                    <span className="font-bold text-brand-green">FREE</span>
-                  ) : (
-                    `₹${deliveryFee}`
-                  )}
-                </span>
-              </div>
-              <div className="flex justify-between text-zinc-600">
-                <span>GST & Taxes ({settings.taxPercentage ?? 5}%)</span>
-                <span>₹{taxAmount}</span>
-              </div>
-              {discountAmount > 0 && (
-                <div className="flex justify-between font-semibold text-brand-green">
-                  <span>Coupon ({appliedCoupon.code})</span>
-                  <span>-₹{discountAmount}</span>
+              {activeCoupons.length > 0 && (
+                <div className="d-flex flex-wrap gap-2 mt-3">
+                  {activeCoupons.map((c) => (
+                    <button
+                      type="button"
+                      key={c._id}
+                      onClick={() => handleApplyCoupon(c.code)}
+                      className="btn btn-sm fw-bold text-brand-green"
+                      style={{
+                        border: "1px dashed var(--brand-green)",
+                        backgroundColor: "var(--brand-green-light)",
+                        fontSize: "0.75rem",
+                      }}
+                    >
+                      {c.code}
+                    </button>
+                  ))}
                 </div>
               )}
             </div>
 
-            <div className="mt-4 flex items-center justify-between text-lg font-extrabold">
-              <span>Grand Total</span>
-              <span className="text-brand-orange">₹{grandTotal}</span>
-            </div>
+            <div className="tasty-card p-4">
+              <h2 className="h5 fw-bold mb-0">
+                Bill Summary ({items.length} items)
+              </h2>
+              <p className="text-muted-xs mb-3">
+                From {restaurant?.RestaurantName}
+              </p>
 
-            <button
-              type="submit"
-              disabled={placingOrder}
-              className="btn-primary mt-6 w-full py-3.5 text-base"
-            >
-              <ShieldCheck className="h-5 w-5" />
-              {placingOrder
-                ? "Placing Order..."
-                : `Place Order • ₹${grandTotal}`}
-            </button>
-          </div>
-        </div>
-      </form>
+              <div
+                className="d-flex flex-column gap-2 overflow-auto border-bottom pb-3 small"
+                style={{ maxHeight: "12rem" }}
+              >
+                {items.map((item) => (
+                  <div
+                    key={item.foodId}
+                    className="d-flex justify-content-between"
+                  >
+                    <span className="text-secondary">
+                      {item.quantity} × {item.name}
+                    </span>
+                    <span className="fw-semibold">
+                      ₹{item.price * item.quantity}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="d-flex flex-column gap-2 border-bottom py-3 small text-secondary">
+                <div className="d-flex justify-content-between">
+                  <span>Item Subtotal</span>
+                  <span>₹{subtotal}</span>
+                </div>
+                <div className="d-flex justify-content-between">
+                  <span>Delivery Fee</span>
+                  <span>
+                    {deliveryFee === 0 ? (
+                      <span className="fw-bold text-brand-green">FREE</span>
+                    ) : (
+                      `₹${deliveryFee}`
+                    )}
+                  </span>
+                </div>
+                <div className="d-flex justify-content-between">
+                  <span>GST & Taxes ({settings.taxPercentage ?? 5}%)</span>
+                  <span>₹{taxAmount}</span>
+                </div>
+                {discountAmount > 0 && (
+                  <div className="d-flex justify-content-between fw-semibold text-brand-green">
+                    <span>Coupon ({appliedCoupon.code})</span>
+                    <span>-₹{discountAmount}</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="d-flex align-items-center justify-content-between fs-5 fw-bold mt-3">
+                <span>Grand Total</span>
+                <span className="text-brand-orange">₹{grandTotal}</span>
+              </div>
+
+              <button
+                type="submit"
+                disabled={placingOrder}
+                className="btn-tasty-primary w-100 mt-4 py-3 fs-6"
+              >
+                <ShieldCheck size={20} />
+                {placingOrder
+                  ? "Placing Order..."
+                  : `Place Order • ₹${grandTotal}`}
+              </button>
+            </div>
+          </Col>
+        </Row>
+      </Form>
     </div>
   );
 }
