@@ -8,10 +8,40 @@
 
 ## Tech Stack
 
-- **Frontend:** React 19, Vite, React Router DOM, React Bootstrap, Bootstrap 5, Custom CSS, Redux Toolkit, Axios, Lucide React
+- **Frontend:** React 19, Vite, React Router DOM, React Bootstrap, Bootstrap 5, Custom CSS, Redux Toolkit, Axios
 - **Backend:** Node.js, Express 5, MongoDB, Mongoose, JWT, Bcryptjs, Joi, Multer, Cloudinary, Nodemailer, Helmet, Express Rate Limit
 
 ---
+
+
+---
+
+## Features
+
+### Customer
+- Browse restaurants and menu items with search, live suggestions, category/veg/price filters, sorting, and pagination
+- Restaurant and food detail pages with ratings, reviews, and related dishes
+- Cart drawer and cart page persisted in `localStorage`
+- Checkout with saved addresses, promo coupon validation, GST/delivery calculation, and payment methods (UPI, Card, COD)
+- Live order status tracker, order history, and order cancellation
+- Wishlist, notifications, profile updates, address book CRUD, and email OTP password reset
+
+### Restaurant Partner (`/restaurant-dashboard`)
+- Kitchen analytics (total earnings, 7-day revenue chart, top selling dishes, average rating)
+- Incoming orders queue (accept, reject, preparing, out for delivery, delivered)
+- Menu item management (add, edit, delete, toggle availability, image upload)
+- Restaurant profile editing and Open/Closed toggle
+- Earnings payouts and review replies
+
+### Admin (`/admin`)
+- Platform overview, 7-day revenue chart, top restaurants, and order status breakdown
+- User management (search, verify, block/unblock, delete)
+- Partner application approval/rejection/deletion and restaurant verification
+- Food, category, order, coupon, payment, and review management
+- Monthly reports with CSV export and global platform settings
+
+---
+
 
 ## Project Structure
 
@@ -140,33 +170,6 @@ TastyGo/
 └── README.md
 ```
 
----
-
-## Features
-
-### Customer
-- Browse restaurants and menu items with search, live suggestions, category/veg/price filters, sorting, and pagination
-- Restaurant and food detail pages with ratings, reviews, and related dishes
-- Cart drawer and cart page persisted in `localStorage`
-- Checkout with saved addresses, promo coupon validation, GST/delivery calculation, and payment methods (UPI, Card, COD)
-- Live order status tracker, order history, and order cancellation
-- Wishlist, notifications, profile updates, address book CRUD, and email OTP password reset
-
-### Restaurant Partner (`/restaurant-dashboard`)
-- Kitchen analytics (total earnings, 7-day revenue chart, top selling dishes, average rating)
-- Incoming orders queue (accept, reject, preparing, out for delivery, delivered)
-- Menu item management (add, edit, delete, toggle availability, image upload)
-- Restaurant profile editing and Open/Closed toggle
-- Earnings payouts and review replies
-
-### Admin (`/admin`)
-- Platform overview, 7-day revenue chart, top restaurants, and order status breakdown
-- User management (search, verify, block/unblock, delete)
-- Partner application approval/rejection/deletion and restaurant verification
-- Food, category, order, coupon, payment, and review management
-- Monthly reports with CSV export and global platform settings
-
----
 
 ## API Routes Summary
 
